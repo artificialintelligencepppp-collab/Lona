@@ -544,6 +544,39 @@
             z-index: 250;
         }
         .fab-add { left: 24px; }
+        .proj-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .proj-chip { background: #141412; border: 1px solid #2a2a28; color: #9a9e92; font-family: inherit; font-size: 0.75rem; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .proj-chip.active { border-color: #6a7a5e; color: #c8e0b8; background: #1c2218; }
+        .proj-cal-head { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 8px; }
+        .proj-cal-head .title { color: #e0e4d8; font-size: 0.95rem; font-weight: 600; }
+        .proj-cal-nav { background: #141412; border: 1px solid #2a2a28; color: #b0b4a8; width: 34px; height: 30px; font-size: 1rem; border-radius: 4px; cursor: pointer; font-family: inherit; }
+        .proj-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; direction: rtl; }
+        .proj-cal-wd { text-align: center; font-size: 0.62rem; color: #6a6e62; padding: 4px 0; }
+        .proj-cal-wd.fri { color: #a0524a; }
+        .proj-day { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: #141412; border: 1px solid #22221f; color: #b0b4a8; font-size: 0.85rem; border-radius: 4px; cursor: pointer; font-family: inherit; padding: 0; }
+        .proj-day.empty { background: transparent; border-color: transparent; cursor: default; }
+        .proj-day.fri { color: #c0645a; }
+        .proj-day.today { border-color: #d4860a; }
+        .proj-day.on { background: #2c3a24; border-color: #6a7a5e; color: #d8f0c8; font-weight: 700; }
+        .proj-lock { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 0; padding:8px 10px; border:1px dashed #3a3a38; font-size:0.72rem; color:#9a9e92; }
+        .proj-lock .proj-btn { white-space: nowrap; flex-shrink: 0; }
+        .proj-lock.open { border-color:#d4860a; color:#e8b060; background:#241c0e; }
+        .proj-days-locked .proj-day:not(.empty) { cursor: default; }
+        .proj-undo { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:8px 10px; background:#1c2218; border:1px solid #6a7a5e; color:#c8e0b8; font-size:0.72rem; }
+        .proj-day { position: relative; }
+        .proj-day.hasnote::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: #d4860a; }
+        .proj-day.sel { outline: 2px solid #8ab4d8; outline-offset: 1px; }
+        .proj-daybox { margin-top: 10px; padding: 10px; border: 1px solid #3a4a5a; background: #12181e; }
+        .proj-daybox textarea { width: 100%; min-height: 70px; background: #0c0c0b; border: 1px solid #2a2a28; color: #e0e4d8; font-family: inherit; font-size: 0.8rem; padding: 8px; border-radius: 4px; resize: vertical; box-sizing: border-box; direction: rtl; }
+        .proj-notes-list div { padding: 6px 0; border-bottom: 1px dashed #22221f; cursor: pointer; }
+        .proj-notes-list small { color: #8ab4d8; display: block; }
+        .proj-range { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .proj-range-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .proj-btn { background: transparent; border: 1px solid #3a3a38; color: #b0b4a8; font-family: inherit; font-size: 0.72rem; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .proj-btn:hover { border-color: #6a7a5e; color: #c8e0b8; }
+        .proj-btn.danger:hover { border-color: #a0524a; color: #e08a80; }
+        .proj-months { margin-top: 14px; font-size: 0.75rem; color: #b0b4a8; line-height: 2; }
+        .proj-months div { display: flex; justify-content: space-between; border-bottom: 1px dashed #22221f; }
         .fab-print { position: fixed; bottom: 24px; left: 86px; width: 52px; height: 52px; background: #181816; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a38; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8); cursor: pointer; transition: 0.15s; z-index: 250; }
         .fab-print:hover { border-color: #6a7a5e; background: #1e1e1c; }
         .fab-print svg { width: 26px; height: 26px; stroke: #c4c8bc; stroke-width: 1.8; fill: none; }
@@ -1396,6 +1429,13 @@
         .finance-entry-amount.expense { color: #d4860a; }
         .finance-entry-amount.transfer { color: #7aa7c7; }
         .finance-entry-amount.support { color: #6fb7a0; }
+        .finance-entry-amount.asset_buy, .finance-entry-amount.asset_sell { color: #b59ad8; }
+        .finance-tag.asset_buy, .finance-tag.asset_sell { color: #b59ad8; border: 1px solid #4a3d66; background: rgba(181,154,216,0.08); }
+        .fm-trade { color: #b59ad8; }
+        .asset-trade-row { display: flex; gap: 8px; margin-top: 8px; }
+        .asset-trade-btn { background: transparent; border: 1px solid #4a3d66; color: #b59ad8; font-family: inherit; font-size: 0.7rem; padding: 4px 12px; border-radius: 4px; cursor: pointer; }
+        .asset-trade-btn:hover { background: rgba(181,154,216,0.12); }
+        .asset-trades { margin-top: 6px; font-size: 0.62rem; color: #8a8e80; line-height: 1.7; }
         .finance-tag.support { color: #6fb7a0; border: 1px solid #2e5a4c; background: rgba(111,183,160,0.08); }
         .fm-support { color: #6fb7a0; }
         .finance-tag.transfer { color: #7aa7c7; border: 1px solid #2e4a5e; background: rgba(122,167,199,0.08); }
@@ -1794,8 +1834,8 @@
             <button class="icon-btn" id="searchToggleBtn" title="جستجو">
                 <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             </button>
-            <button class="icon-btn" id="sortToggleBtn" title="مرتب‌سازی">
-                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="13" y2="6"/><line x1="4" y1="12" x2="10" y2="12"/><line x1="4" y1="18" x2="7" y2="18"/><polyline points="16 15 19 18 22 15"/><line x1="19" y1="6" x2="19" y2="18"/></svg>
+            <button class="icon-btn" id="openProjectsBtn" title="حضور در پروژه">
+                <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
             </button>
         </div>
         <div class="toolbar-group">
@@ -1818,16 +1858,6 @@
     </div>
     <div class="toolbar-expand" id="searchExpand">
         <input type="text" id="searchInput" placeholder="جستجوی نام یا یادداشت وام...">
-    </div>
-    <div class="toolbar-expand" id="sortExpand">
-        <select id="sortSelect">
-            <option value="due">مرتب‌سازی: سررسید</option>
-            <option value="amount_desc">مبلغ: زیاد به کم</option>
-            <option value="amount_asc">مبلغ: کم به زیاد</option>
-            <option value="remaining_desc">اقساط باقی‌مانده: زیاد</option>
-            <option value="name">نام (الفبا)</option>
-            <option value="manual">دستی (جابجایی با ↑↓)</option>
-        </select>
     </div>
     <div class="timeline" id="timeline"></div>
 </div>
@@ -1924,11 +1954,39 @@
                 <option value="borrowed">من از او قرض گرفتم (بدهی من)</option>
             </select>
         </div>
-        <div class="form-group"><label>مبلغ (تومان)</label><input type="text" inputmode="numeric" id="debtAmountInput"></div>
+        <div class="form-group">
+            <label>قرض چه چیزی است؟</label>
+            <select id="debtKindInput">
+                <option value="cash">پول نقد (تومان)</option>
+                <option value="asset">دارایی (طلا، سکه، دلار، ...)</option>
+            </select>
+        </div>
+        <div class="form-group" id="debtAmountGroup"><label>مبلغ (تومان)</label><input type="text" inputmode="numeric" id="debtAmountInput"></div>
+        <div id="debtAssetGroup" style="display:none;">
+            <div class="form-group">
+                <label>نوع دارایی</label>
+                <select id="debtAssetTypeInput">
+                    <option value="gold_used">طلای دست‌دوم (گرم)</option>
+                    <option value="ayar_fund">صندوق طلای عیار (واحد)</option>
+                    <option value="custom">دارایی دلخواه...</option>
+                </select>
+            </div>
+            <div class="form-group" id="debtAssetNameGroup" style="display:none;"><label>نام دارایی</label><input type="text" id="debtAssetNameInput" maxlength="60" placeholder="مثلاً: سکه بهار آزادی، دلار، سهام فولاد..."></div>
+            <div class="form-group" id="debtAssetUnitGroup" style="display:none;"><label>واحد شمارش</label><input type="text" id="debtAssetUnitInput" maxlength="20" placeholder="مثلاً: عدد، گرم، دلار، سهم..."></div>
+            <div class="form-group"><label id="debtQtyLabel">مقدار</label><input type="number" id="debtQtyInput" step="any" min="0"></div>
+            <div class="form-group"><label>قیمت هر واحد (تومان) — برای ارزش‌گذاری، اختیاری</label><input type="text" inputmode="numeric" id="debtAssetPriceInput"></div>
+        </div>
         <div class="form-group"><label>تاریخ (ش.م)</label><input type="text" id="debtDateInput" placeholder="۱۴۰۴/۰۱/۱۵"></div>
         <div class="form-group"><label>سررسید (اختیاری)</label><input type="text" id="debtDueDateInput" placeholder="۱۴۰۴/۰۴/۱۵"></div>
         <div class="form-group"><label>یادداشت (اختیاری)</label><textarea id="debtNoteInput" rows="2" maxlength="200"></textarea></div>
-        <div class="form-group" style="border:1px dashed #2a2a28;padding:8px 10px;">
+        <div class="form-group" id="debtAssetApplyGroup" style="display:none;border:1px dashed #2a2a28;padding:8px 10px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="debtApplyAssetInput" checked style="width:auto;margin:0;">
+                <span id="debtApplyAssetLabel">از سرمایه‌ها کم شود</span>
+            </label>
+            <div style="font-size:0.6rem;color:#7a7e70;margin-top:4px;">مقدار در بخش «سرمایه» تغییر می‌کند (اگر آن دارایی را نداشته باشید و قرض گرفته باشید، خودکار ساخته می‌شود).</div>
+        </div>
+        <div class="form-group" id="debtCashGroup" style="border:1px dashed #2a2a28;padding:8px 10px;">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;">
                 <input type="checkbox" id="debtApplyCashInput" checked style="width:auto;margin:0;">
                 <span id="debtApplyCashLabel">از نقدینگی کم شود</span>
@@ -1955,10 +2013,17 @@
             <h3>ثبت پرداخت</h3>
             <button class="close-modal-btn" id="closeAddPaymentModalBtn">×</button>
         </div>
-        <div class="form-group"><label id="paymentRemainingHint">مبلغ پرداخت‌شده (تومان)</label><input type="text" inputmode="numeric" id="paymentAmountInput"></div>
+        <div class="form-group" id="paymentAmountGroup"><label id="paymentRemainingHint">مبلغ پرداخت‌شده (تومان)</label><input type="text" inputmode="numeric" id="paymentAmountInput"></div>
+        <div class="form-group" id="paymentQtyGroup" style="display:none;"><label id="paymentQtyHint">مقدار پرداخت‌شده</label><input type="number" id="paymentQtyInput" step="any" min="0"></div>
         <div class="form-group"><label>تاریخ پرداخت (ش.م)</label><input type="text" id="paymentDateInput" placeholder="۱۴۰۴/۰۱/۱۵"></div>
         <div class="form-group"><label>یادداشت (اختیاری)</label><input type="text" id="paymentNoteInput" maxlength="100"></div>
-        <div class="form-group" style="border:1px dashed #2a2a28;padding:8px 10px;">
+        <div class="form-group" id="paymentAssetGroup" style="display:none;border:1px dashed #2a2a28;padding:8px 10px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="paymentApplyAssetInput" checked style="width:auto;margin:0;">
+                <span id="paymentApplyAssetLabel">به سرمایه‌ها اضافه شود</span>
+            </label>
+        </div>
+        <div class="form-group" id="paymentCashGroup" style="border:1px dashed #2a2a28;padding:8px 10px;">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:8px;">
                 <input type="checkbox" id="paymentApplyCashInput" checked style="width:auto;margin:0;">
                 <span id="paymentApplyCashLabel">به نقدینگی اضافه شود</span>
@@ -2011,10 +2076,30 @@
                 <option value="income">درآمد</option>
                 <option value="transfer">جابجایی بین حساب‌ها</option>
                 <option value="support">دریافت برای قسط</option>
+                <option value="asset_buy">خرید سرمایه</option>
+                <option value="asset_sell">فروش سرمایه</option>
             </select>
         </div>
         <div class="form-group" id="financeTitleGroup"><label id="financeTitleLabel">نام هزینه</label><input type="text" id="financeTitleInput" maxlength="60"></div>
-        <div class="form-group"><label>مبلغ (تومان)</label><input type="text" inputmode="numeric" id="financeAmountInput"></div>
+        <div class="form-group" id="financeAmountGroup"><label>مبلغ (تومان)</label><input type="text" inputmode="numeric" id="financeAmountInput"></div>
+        <div id="financeTradeGroup" style="display:none;">
+            <div class="form-group"><label>سرمایه</label><select id="financeAssetInput"></select></div>
+            <div id="financeNewAssetGroup" style="display:none;">
+                <div class="form-group">
+                    <label>نوع سرمایه‌ی جدید</label>
+                    <select id="financeNewAssetType">
+                        <option value="gold_used">طلای دست‌دوم</option>
+                        <option value="ayar_fund">صندوق طلای عیار</option>
+                        <option value="custom">سرمایه‌ی دلخواه...</option>
+                    </select>
+                </div>
+                <div class="form-group" id="financeNewAssetNameGroup" style="display:none;"><label>نام سرمایه</label><input type="text" id="financeNewAssetName" maxlength="60" placeholder="مثلاً: سکه بهار آزادی، دلار..."></div>
+                <div class="form-group" id="financeNewAssetUnitGroup" style="display:none;"><label>واحد شمارش</label><input type="text" id="financeNewAssetUnit" maxlength="20" placeholder="مثلاً: عدد، سهم، دلار..."></div>
+            </div>
+            <div class="form-group"><label id="financeTradeQtyLabel">مقدار</label><input type="number" id="financeTradeQtyInput" step="any" min="0"></div>
+            <div class="form-group"><label>قیمت هر واحد (تومان)</label><input type="text" inputmode="numeric" id="financeTradePriceInput"></div>
+            <div class="form-group" id="financeTradeTotal" style="font-size:0.8rem;color:#b59ad8;"></div>
+        </div>
         <div class="form-group">
             <label id="financeBankLabel">نام بانک (اختیاری)</label>
             <input type="text" id="financeBankNameInput" list="bankNamesList" maxlength="60" placeholder="مثلاً ملت، سپه...">
@@ -2144,6 +2229,38 @@
 </div>
 
 <!-- مودال یادآورها -->
+<!-- مودال حضور در پروژه -->
+<div class="loan-detail-modal" id="projectsModal">
+    <div class="loan-detail-content">
+        <div style="display:flex;justify-content:space-between;border-bottom:1px solid #2a2a28;padding-bottom:8px;margin-bottom:14px;align-items:center;gap:8px;">
+            <h2 style="color:#e0e4d8;font-size:1.15rem;font-weight:600;">حضور در پروژه</h2>
+            <div style="display:flex;gap:10px;align-items:center;">
+                <button class="icon-btn" id="addProjectBtn" title="پروژه‌ی جدید" style="width:34px;height:34px;">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </button>
+                <button class="close-modal-btn" id="closeProjectsBtn">×</button>
+            </div>
+        </div>
+        <div id="projectsBody"></div>
+    </div>
+</div>
+
+<div class="loan-modal" id="projDayModal">
+    <div class="loan-modal-content" id="projDayContent"></div>
+</div>
+
+<div class="loan-modal" id="addProjectModal">
+    <div class="loan-modal-content">
+        <div class="loan-modal-header">
+            <h3 id="projectModalTitle">پروژه‌ی جدید</h3>
+            <button class="close-modal-btn" id="closeAddProjectModalBtn">×</button>
+        </div>
+        <div class="form-group"><label>نام پروژه</label><input type="text" id="projectNameInput" maxlength="60" placeholder="مثلاً: پروژه‌ی ساختمان ..."></div>
+        <div class="form-group"><label>یادداشت (اختیاری)</label><input type="text" id="projectNoteInput" maxlength="200"></div>
+        <button class="submit-btn" id="submitProjectBtn">ذخیره</button>
+    </div>
+</div>
+
 <div class="loan-detail-modal" id="remindersModal">
     <div class="loan-detail-content">
         <div style="display:flex;justify-content:space-between;border-bottom:1px solid #2a2a28;padding-bottom:8px;margin-bottom:14px;align-items:center;gap:8px;">
@@ -2758,6 +2875,15 @@
         if (typeof d.note !== 'string') d.note = '';
         d.cashApplied = d.cashApplied === true;
         d.cashBankName = (d.cashApplied && typeof d.cashBankName === 'string') ? normalizeBankName(d.cashBankName) : '';
+        d.kind = d.kind === 'asset' ? 'asset' : 'cash';
+        if (d.kind === 'asset') { d.cashApplied = false; d.cashBankName = ''; }
+        if (d.assetType !== 'gold_used' && d.assetType !== 'ayar_fund' && d.assetType !== 'custom') d.assetType = 'gold_used';
+        d.assetName = (typeof d.assetName === 'string') ? d.assetName.trim().slice(0, 60) : '';
+        d.assetUnit = (typeof d.assetUnit === 'string') ? d.assetUnit.trim().slice(0, 20) : '';
+        if (d.kind === 'asset' && d.assetType === 'custom' && !d.assetName) d.assetName = 'دارایی دلخواه';
+        if (typeof d.unitPrice !== 'number' || d.unitPrice < 0) d.unitPrice = 0;
+        d.assetApplied = d.kind === 'asset' && d.assetApplied === true;
+        d.assetRefId = (d.assetApplied && typeof d.assetRefId === 'number') ? d.assetRefId : null;
         if (!Array.isArray(d.payments)) d.payments = [];
         d.payments = d.payments
             .filter(p => p && typeof p === 'object' && typeof p.amount === 'number' && p.amount > 0)
@@ -2766,7 +2892,8 @@
                 date: typeof p.date === 'number' ? p.date : Date.now(),
                 note: typeof p.note === 'string' ? p.note : '',
                 cashApplied: p.cashApplied === true,
-                bankName: (p.cashApplied === true && typeof p.bankName === 'string') ? normalizeBankName(p.bankName) : ''
+                bankName: (p.cashApplied === true && typeof p.bankName === 'string') ? normalizeBankName(p.bankName) : '',
+                assetApplied: p.assetApplied === true
             }));
         if (!d.createdAt || typeof d.createdAt !== 'number') d.createdAt = Date.now();
         return d;
@@ -2795,11 +2922,67 @@
     }
 
     function getDebtPaid(debt) {
-        return (debt.payments || []).reduce((s, p) => s + (p.amount || 0), 0);
+        return Math.round((debt.payments || []).reduce((s, p) => s + (p.amount || 0), 0) * 1e6) / 1e6;
     }
 
     function getDebtRemaining(debt) {
-        return Math.max(0, (debt.amount || 0) - getDebtPaid(debt));
+        return Math.max(0, Math.round(((debt.amount || 0) - getDebtPaid(debt)) * 1e6) / 1e6);
+    }
+
+    // ===== قرض/بدهی از جنس دارایی (طلا، سکه، دلار، ...) =====
+    function isAssetDebt(d) { return !!d && d.kind === 'asset'; }
+    function debtAssetLabel(d) {
+        if (d.assetType === 'custom') return d.assetName || 'دارایی دلخواه';
+        return (ASSET_TYPE_INFO[d.assetType] || ASSET_TYPE_INFO.gold_used).label;
+    }
+    function debtUnitLabel(d) {
+        if (d.assetType === 'custom') return d.assetUnit || 'واحد';
+        return (ASSET_TYPE_INFO[d.assetType] || ASSET_TYPE_INFO.gold_used).unitLabel;
+    }
+    function fmtDebtAmt(d, n) {
+        return isAssetDebt(d) ? `${toPersianNumber(n)} ${debtUnitLabel(d)}` : `${formatCurrency(n)} تومان`;
+    }
+    function matchesDebtAsset(a, d) {
+        return a.type === d.assetType && (d.assetType !== 'custom' || ((a.customName || '') === (d.assetName || '') && (a.customUnit || '') === (d.assetUnit || '')));
+    }
+    function getDebtAssetRow(d) {
+        const ref = assets.find(a => a.createdAt === d.assetRefId);
+        if (ref && matchesDebtAsset(ref, d)) return ref;
+        const rows = assets.filter(a => matchesDebtAsset(a, d)).sort((a, b) => (b.quantity || 0) - (a.quantity || 0));
+        return rows[0] || null;
+    }
+    // قیمت واحد برای ارزش‌گذاری: اگر سرمایه‌ی مرتبط هست قیمت روز آن، وگرنه قیمتی که هنگام ثبت وارد شده
+    function getDebtUnitPrice(d) {
+        if (!isAssetDebt(d)) return 0;
+        const row = getDebtAssetRow(d);
+        return (row && row.unitPrice) ? row.unitPrice : (d.unitPrice || 0);
+    }
+    function getDebtValue(d, n) {
+        return isAssetDebt(d) ? Math.round((n || 0) * getDebtUnitPrice(d)) : (n || 0);
+    }
+    function adjustDebtAsset(d, delta) {
+        if (!delta) return;
+        let row = getDebtAssetRow(d);
+        if (!row && delta > 0) {
+            row = { type: d.assetType, customName: d.assetType === 'custom' ? d.assetName : '', customUnit: d.assetType === 'custom' ? d.assetUnit : '', quantity: 0, unitPrice: d.unitPrice || 0, note: '', priceUpdatedAt: d.unitPrice ? Date.now() : null, createdAt: Date.now() };
+            assets.push(row);
+        }
+        if (!row) return;
+        d.assetRefId = row.createdAt;
+        row.quantity = Math.max(0, Math.round(((row.quantity || 0) + delta) * 1e6) / 1e6);
+    }
+    // طلب = خروج دارایی، بدهی = ورود دارایی (sign=1 اعمال، -1 برگرداندن)
+    function applyDebtPrincipalToAsset(d, sign) {
+        if (!isAssetDebt(d) || d.assetApplied !== true || !d.amount) return;
+        adjustDebtAsset(d, (d.direction === 'lent' ? -1 : 1) * d.amount * sign);
+    }
+    function applyDebtPaymentToAsset(d, pay, sign) {
+        if (!isAssetDebt(d) || !pay || pay.assetApplied !== true || !pay.amount) return;
+        adjustDebtAsset(d, (d.direction === 'lent' ? 1 : -1) * pay.amount * sign);
+    }
+    function debtAssetHolding(d) {
+        const row = getDebtAssetRow(d);
+        return row ? (row.quantity || 0) : 0;
     }
 
     function isDebtSettled(debt) {
@@ -2814,9 +2997,14 @@
     // ========== درآمد و هزینه: داده و ذخیره‌سازی ==========
     function normalizeFinanceEntry(e) {
         if (!e || typeof e !== 'object') return null;
-        if (e.type !== 'income' && e.type !== 'expense' && e.type !== 'transfer' && e.type !== 'support') e.type = 'expense';
+        if (!['income', 'expense', 'transfer', 'support', 'asset_buy', 'asset_sell'].includes(e.type)) e.type = 'expense';
+        if (e.type === 'asset_buy' || e.type === 'asset_sell') {
+            e.assetId = (typeof e.assetId === 'number') ? e.assetId : null;
+            e.quantity = (typeof e.quantity === 'number' && e.quantity > 0) ? e.quantity : 0;
+            e.unitPrice = (typeof e.unitPrice === 'number' && e.unitPrice > 0) ? e.unitPrice : 0;
+        } else { e.assetId = null; e.quantity = 0; e.unitPrice = 0; }
         e.loanId = (e.type === 'support' && typeof e.loanId === 'number') ? e.loanId : null;
-        if (!e.title || typeof e.title !== 'string') e.title = (e.type === 'income' || e.type === 'support') ? 'بدون منبع' : (e.type === 'transfer' ? 'جابجایی بین حساب‌ها' : 'بدون عنوان');
+        if (!e.title || typeof e.title !== 'string') e.title = (e.type === 'income' || e.type === 'support') ? 'بدون منبع' : (e.type === 'transfer' ? 'جابجایی بین حساب‌ها' : ((e.type === 'asset_buy') ? 'خرید سرمایه' : ((e.type === 'asset_sell') ? 'فروش سرمایه' : 'بدون عنوان')));
         if (typeof e.toBankName !== 'string' || e.type !== 'transfer') e.toBankName = '';
         e.toBankName = normalizeBankName(e.toBankName);
         if (typeof e.amount !== 'number' || e.amount < 0) e.amount = 0;
@@ -2856,6 +3044,7 @@
         renderFinanceList();
         updateFinanceSummary();
         updateBankNamesDatalist();
+        if (typeof renderAssetsList === 'function') renderAssetsList();
     }
 
     function getMonthKey(ts) {
@@ -3030,7 +3219,7 @@
                 return;
             }
             if ((entry.bankName || '') !== bankName) return;
-            if (entry.type === 'income' || entry.type === 'support') income += entry.amount;
+            if (entry.type === 'income' || entry.type === 'support' || entry.type === 'asset_sell') income += entry.amount;
             else expense += entry.amount;
         });
         return income - expense;
@@ -3061,8 +3250,47 @@
     }
 
     // sign = 1 برای اعمال اثر تراکنش، sign = -1 برای برگرداندن اثر قبلی (هنگام ویرایش/حذف)
+    // ===== خرید و فروش سرمایه: ارتباط درآمد/هزینه با سرمایه و نقدینگی =====
+    function isAssetTrade(e) { return !!e && (e.type === 'asset_buy' || e.type === 'asset_sell'); }
+    function assetTradeQtyDelta(entry, sign) { return (entry.type === 'asset_buy' ? 1 : -1) * (entry.quantity || 0) * sign; }
+
+    // بررسی اینکه حذف/تغییر معامله باعث منفی شدن موجودی سرمایه نشود
+    function checkTradeChange(oldE, newE) {
+        const q = {};
+        assets.forEach(a => { q[a.createdAt] = a.quantity || 0; });
+        if (isAssetTrade(oldE) && q[oldE.assetId] !== undefined) q[oldE.assetId] += assetTradeQtyDelta(oldE, -1);
+        if (isAssetTrade(newE) && q[newE.assetId] !== undefined) q[newE.assetId] += assetTradeQtyDelta(newE, 1);
+        for (const id in q) {
+            if (q[id] < -1e-6) {
+                const a = assets.find(x => String(x.createdAt) === String(id));
+                return { ok: false, label: a ? getAssetLabel(a) : 'سرمایه', qty: q[id] };
+            }
+        }
+        return { ok: true };
+    }
+
+    function applyAssetTrade(entry, sign) {
+        const target = findOrCreateCashTarget(entry.bankName || '');
+        target.amount = (target.amount || 0) + (entry.type === 'asset_sell' ? 1 : -1) * (entry.amount || 0) * sign;
+        const a = assets.find(x => x.createdAt === entry.assetId);
+        if (a) {
+            a.quantity = Math.max(0, Math.round(((a.quantity || 0) + assetTradeQtyDelta(entry, sign)) * 1e6) / 1e6);
+            if (sign > 0 && entry.unitPrice > 0) {
+                const ts = entry.date || Date.now();
+                if (!a.priceUpdatedAt || ts >= a.priceUpdatedAt) { a.unitPrice = entry.unitPrice; a.priceUpdatedAt = ts; }
+            }
+        }
+        saveAssets();
+    }
+
+    function getTradesForAsset(asset) {
+        return financeEntries.filter(e => isAssetTrade(e) && e.assetId === asset.createdAt)
+            .sort((a, b) => (b.date || 0) - (a.date || 0));
+    }
+
     function applyFinanceEntryToCash(entry, sign) {
         if (!entry || !entry.amount) return;
+        if (isAssetTrade(entry)) { applyAssetTrade(entry, sign); return; }
         if (entry.type === 'transfer') {
             const from = findOrCreateCashTarget(entry.bankName || '');
             const to = findOrCreateCashTarget(entry.toBankName || '');
@@ -3828,10 +4056,352 @@
         closeAddReminderModal();
     }
 
+    // ========== حضور در پروژه (تقویم شمسی) ==========
+    const PROJECTS_STORAGE_KEY = 'retro_projects_v1';
+    let projects = [];
+    let activeProjectId = null;
+    let projCalY = null, projCalM = null;
+    let editingProjectId = null;
+    let projEditMode = false;
+    let projUndo = null;
+    let projSelDay = null;
+    const PROJ_WEEKDAYS = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+
+    function normalizeProject(p) {
+        if (!p || typeof p !== 'object') return null;
+        p.name = (typeof p.name === 'string' && p.name.trim()) ? p.name.trim().slice(0, 60) : 'بدون نام';
+        p.note = typeof p.note === 'string' ? p.note.slice(0, 200) : '';
+        p.days = Array.isArray(p.days) ? Array.from(new Set(p.days.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))).sort() : [];
+        const nt = {};
+        if (p.notes && typeof p.notes === 'object' && !Array.isArray(p.notes)) {
+            Object.keys(p.notes).forEach(k => {
+                if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof p.notes[k] === 'string' && p.notes[k].trim()) nt[k] = p.notes[k].trim().slice(0, 500);
+            });
+        }
+        p.notes = nt;
+        if (!p.createdAt || typeof p.createdAt !== 'number') p.createdAt = Date.now();
+        return p;
+    }
+
+    function loadProjects() {
+        try {
+            const data = localStorage.getItem(PROJECTS_STORAGE_KEY);
+            if (data) {
+                const parsed = JSON.parse(data);
+                projects = (Array.isArray(parsed) ? parsed : []).map(normalizeProject).filter(Boolean);
+                return;
+            }
+        } catch (e) { console.error('خطا در بارگذاری پروژه‌ها:', e); }
+        projects = [];
+    }
+
+    function saveProjects() {
+        try {
+            localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(projects));
+        } catch (e) {
+            showMessage('خطا در ذخیره‌سازی داده‌ها', true);
+        }
+        renderProjects();
+    }
+
+    function projDayKey(jy, jm, jd) {
+        return jy + '-' + String(jm).padStart(2, '0') + '-' + String(jd).padStart(2, '0');
+    }
+    function projTodayJalali() {
+        const n = new Date();
+        return gregorianToJalali(n.getFullYear(), n.getMonth() + 1, n.getDate());
+    }
+    // اولین‌روز ماه در هفته‌ی شمسی (شنبه = ۰)
+    function projFirstWeekday(jy, jm) {
+        const g = jalaliToGregorian(jy, jm, 1);
+        if (!g) return 0;
+        return (new Date(g[0], g[1] - 1, g[2]).getDay() + 1) % 7;
+    }
+    function projIsFriday(jy, jm, jd) {
+        const g = jalaliToGregorian(jy, jm, jd);
+        return !!g && new Date(g[0], g[1] - 1, g[2]).getDay() === 5;
+    }
+    function projKeyToText(key) {
+        const [y, m, d] = key.split('-').map(Number);
+        return `${toPersianNumber(d)} ${JALALI_MONTH_NAMES[m - 1]} ${toPersianNumber(y)}`;
+    }
+    function projParseInput(str) {
+        if (!str) return null;
+        const en = String(str).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        const m = en.trim().match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+        if (!m) return null;
+        const jy = +m[1], jm = +m[2], jd = +m[3];
+        if (jm < 1 || jm > 12 || jd < 1 || jd > getJalaliMonthDays(jy, jm)) return null;
+        return [jy, jm, jd];
+    }
+    function getActiveProject() {
+        return projects.find(p => p.createdAt === activeProjectId) || null;
+    }
+    function projMonthCount(project, jy, jm) {
+        const prefix = jy + '-' + String(jm).padStart(2, '0') + '-';
+        return project.days.filter(d => d.startsWith(prefix)).length;
+    }
+
+    function openProjectsPage() {
+        const t = projTodayJalali();
+        if (projCalY === null) { projCalY = t[0]; projCalM = t[1]; }
+        if (!getActiveProject() && projects.length) activeProjectId = projects[0].createdAt;
+        projEditMode = false; projUndo = null; projSelDay = null;
+        renderProjects();
+        document.getElementById('projectsModal').classList.add('active');
+    }
+    function closeProjectsPage() {
+        projEditMode = false; projUndo = null; projSelDay = null;
+        document.getElementById('projDayModal').classList.remove('active');
+        document.getElementById('projectsModal').classList.remove('active');
+    }
+
+    function renderProjects() {
+        const body = document.getElementById('projectsBody');
+        if (!body) return;
+        if (!projects.length) {
+            body.innerHTML = '<div class="debts-empty">[ هنوز پروژه‌ای ثبت نشده — با دکمه‌ی + یک پروژه بسازید ]</div>';
+            return;
+        }
+        if (!getActiveProject()) activeProjectId = projects[0].createdAt;
+        const proj = getActiveProject();
+        const today = projTodayJalali();
+        const todayKey = projDayKey(today[0], today[1], today[2]);
+
+        const chips = '<div class="proj-chips">' + projects.map(p =>
+            `<button class="proj-chip ${p.createdAt === activeProjectId ? 'active' : ''}" data-pid="${p.createdAt}">${escapeHtml(p.name)} (${toPersianNumber(p.days.length)})</button>`
+        ).join('') + '</div>';
+
+        const total = proj.days.length;
+        const first = total ? projKeyToText(proj.days[0]) : '—';
+        const last = total ? projKeyToText(proj.days[total - 1]) : '—';
+        const summary = `
+            <div class="detail-info" style="margin-bottom:6px;">
+                <div class="detail-info-item"><span class="label">مجموع روزهای حضور</span><span class="value green">${toPersianNumber(total)} روز</span></div>
+                <div class="detail-info-item"><span class="label">${JALALI_MONTH_NAMES[projCalM - 1]} ${toPersianNumber(projCalY)}</span><span class="value">${toPersianNumber(projMonthCount(proj, projCalY, projCalM))} روز</span></div>
+                <div class="detail-info-item"><span class="label">اولین حضور</span><span class="value" style="font-size:0.75rem;">${first}</span></div>
+                <div class="detail-info-item"><span class="label">آخرین حضور</span><span class="value" style="font-size:0.75rem;">${last}</span></div>
+            </div>
+            ${proj.note ? `<div style="margin:8px 0;padding:6px 10px;border:1px dashed #2a2a28;font-size:0.72rem;color:#b0b4a8;">${escapeHtml(proj.note)}</div>` : ''}`;
+
+        const daysInMonth = getJalaliMonthDays(projCalY, projCalM);
+        const offset = projFirstWeekday(projCalY, projCalM);
+        let cells = PROJ_WEEKDAYS.map((w, i) => `<div class="proj-cal-wd ${i === 6 ? 'fri' : ''}">${w}</div>`).join('');
+        for (let i = 0; i < offset; i++) cells += '<div class="proj-day empty"></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+            const key = projDayKey(projCalY, projCalM, d);
+            const on = proj.days.includes(key);
+            const cls = ['proj-day', on ? 'on' : '', proj.notes[key] ? 'hasnote' : '', key === projSelDay ? 'sel' : '', key === todayKey ? 'today' : '', projIsFriday(projCalY, projCalM, d) ? 'fri' : ''].filter(Boolean).join(' ');
+            cells += `<button class="${cls}" data-day="${key}">${toPersianNumber(d)}</button>`;
+        }
+        const calendar = `
+            <div class="proj-cal-head">
+                <button class="proj-cal-nav" id="projNextBtn" title="ماه بعد">‹</button>
+                <span class="title">${JALALI_MONTH_NAMES[projCalM - 1]} ${toPersianNumber(projCalY)}</span>
+                <button class="proj-cal-nav" id="projPrevBtn" title="ماه قبل">›</button>
+            </div>
+            <div class="proj-cal-grid ${projEditMode ? '' : 'proj-days-locked'}">${cells}</div>
+            <div class="proj-lock ${projEditMode ? 'open' : ''}">
+                <span>${projEditMode ? '🔓 ویرایش فعال است؛ روی هر روز بزنید تا حضور یا یادداشتش را تغییر دهید.' : '🔒 قفل است؛ روی هر روز بزنید تا یادداشتش را ببینید یا بنویسید. برای ثبت یا حذف حضور، قفل را باز کنید.'}</span>
+                <button class="proj-btn" id="projLockBtn">${projEditMode ? 'قفل کردن' : 'باز کردن قفل ویرایش'}</button>
+            </div>
+            ${projUndo ? `<div class="proj-undo"><span>${projUndo.text}</span><button class="proj-btn" id="projUndoBtn">بازگردانی</button></div>` : ''}`;
+
+        const tools = !projEditMode ? '' : `
+            <div class="proj-range-actions">
+                <button class="proj-btn" id="projTodayBtn">ثبت امروز</button>
+                <button class="proj-btn" id="projThisMonthBtn">برو به این ماه</button>
+            </div>`;
+
+        const byMonth = {};
+        proj.days.forEach(k => { const m = k.slice(0, 7); byMonth[m] = (byMonth[m] || 0) + 1; });
+        const monthKeys = Object.keys(byMonth).sort().reverse();
+        const months = monthKeys.length
+            ? '<div class="proj-months"><span class="installment-label">▸ جمع ماه‌به‌ماه</span>' + monthKeys.map(k => {
+                const [y, m] = k.split('-').map(Number);
+                return `<div><span>${JALALI_MONTH_NAMES[m - 1]} ${toPersianNumber(y)}</span><span>${toPersianNumber(byMonth[k])} روز</span></div>`;
+            }).join('') + '</div>'
+            : '';
+
+        const noteKeys = Object.keys(proj.notes).sort().reverse();
+        const notesList = noteKeys.length
+            ? '<div class="proj-months proj-notes-list"><span class="installment-label">▸ یادداشت‌های روزها</span>' + noteKeys.map(k =>
+                `<div data-nk="${k}"><small>${projKeyToText(k)}</small>${escapeHtml(proj.notes[k])}</div>`).join('') + '</div>'
+            : '';
+
+        const actions = `
+            <div class="action-buttons" style="margin-top:16px;">
+                <button class="action-btn edit-btn" id="editProjectBtn">${ICON_EDIT} ویرایش پروژه</button>
+                <button class="action-btn delete-btn" id="deleteProjectBtn">${ICON_TRASH} حذف پروژه</button>
+            </div>`;
+
+        body.innerHTML = chips + summary + calendar + tools + notesList + months + actions;
+
+        body.querySelectorAll('.proj-chip').forEach(b => b.addEventListener('click', function() {
+            activeProjectId = parseInt(this.dataset.pid, 10);
+            projUndo = null; projSelDay = null;
+            renderProjects();
+        }));
+        body.querySelectorAll('.proj-day[data-day]').forEach(b => b.addEventListener('click', function() {
+            projSelDay = this.dataset.day;
+            renderProjects();
+        }));
+        document.getElementById('projLockBtn').addEventListener('click', function() {
+            projEditMode = !projEditMode; projUndo = null; projSelDay = null; renderProjects();
+        });
+        body.querySelectorAll('[data-nk]').forEach(el => el.addEventListener('click', function() {
+            const [y, m] = this.dataset.nk.split('-').map(Number);
+            projCalY = y; projCalM = m; projSelDay = this.dataset.nk; renderProjects();
+        }));
+        const undoBtn = document.getElementById('projUndoBtn');
+        if (undoBtn) undoBtn.addEventListener('click', undoProjectChange);
+        document.getElementById('projPrevBtn').addEventListener('click', () => shiftProjectMonth(-1));
+        document.getElementById('projNextBtn').addEventListener('click', () => shiftProjectMonth(1));
+        if (projEditMode) {
+            document.getElementById('projTodayBtn').addEventListener('click', addProjectToday);
+            document.getElementById('projThisMonthBtn').addEventListener('click', function() {
+                const t = projTodayJalali(); projCalY = t[0]; projCalM = t[1]; renderProjects();
+            });
+        }
+        document.getElementById('editProjectBtn').addEventListener('click', () => openProjectForm(proj.createdAt));
+        document.getElementById('deleteProjectBtn').addEventListener('click', deleteActiveProject);
+        renderProjectDayModal();
+    }
+
+    function renderProjectDayModal() {
+        const m = document.getElementById('projDayModal');
+        const c = document.getElementById('projDayContent');
+        const proj = getActiveProject();
+        if (!proj || !projSelDay) { m.classList.remove('active'); m.style.zIndex = ''; return; }
+        const present = proj.days.includes(projSelDay);
+        c.innerHTML = `
+            <div class="loan-modal-header">
+                <h3>${projKeyToText(projSelDay)}</h3>
+                <button class="close-modal-btn" id="projDayCloseX">×</button>
+            </div>
+            <div style="font-size:0.78rem;margin-bottom:10px;">${escapeHtml(proj.name)} — ${present ? '<span style="color:#9fd08a;">حاضر</span>' : '<span style="color:#9a9e92;">حضور ثبت نشده</span>'}</div>
+            ${projEditMode ? `<button class="proj-btn" id="projDayToggleBtn" style="margin-bottom:10px;">${present ? 'حذف حضور این روز' : 'ثبت حضور این روز'}</button>` : '<div style="font-size:0.65rem;color:#6a6e62;margin-bottom:10px;">برای ثبت یا حذف حضور، قفل ویرایش را باز کنید.</div>'}
+            <div class="proj-daybox" style="margin-top:0;">
+                <textarea id="projNoteText" maxlength="500" placeholder="یادداشت این روز (اختیاری)...">${escapeHtml(proj.notes[projSelDay] || '')}</textarea>
+                <div class="proj-range-actions">
+                    <button class="proj-btn" id="projNoteSaveBtn">ذخیره‌ی یادداشت</button>
+                    ${proj.notes[projSelDay] ? '<button class="proj-btn danger" id="projNoteDelBtn">حذف یادداشت</button>' : ''}
+                    <button class="proj-btn" id="projNoteCloseBtn">بستن</button>
+                </div>
+            </div>`;
+        m.style.zIndex = '700';
+        m.classList.add('active');
+        const closeIt = () => { projSelDay = null; renderProjects(); };
+        document.getElementById('projDayCloseX').addEventListener('click', closeIt);
+        document.getElementById('projNoteCloseBtn').addEventListener('click', closeIt);
+        document.getElementById('projNoteSaveBtn').addEventListener('click', saveProjectDayNote);
+        const nd = document.getElementById('projNoteDelBtn');
+        if (nd) nd.addEventListener('click', () => { document.getElementById('projNoteText').value = ''; saveProjectDayNote(); });
+        const tg = document.getElementById('projDayToggleBtn');
+        if (tg) tg.addEventListener('click', toggleProjectDay);
+    }
+
+    function shiftProjectMonth(delta) {
+        projCalM += delta;
+        if (projCalM > 12) { projCalM = 1; projCalY++; }
+        if (projCalM < 1) { projCalM = 12; projCalY--; }
+        renderProjects();
+    }
+
+    function toggleProjectDay() {
+        const key = projSelDay;
+        const proj = getActiveProject();
+        if (!proj || !key || !projEditMode) return;
+        const before = proj.days.slice();
+        const i = proj.days.indexOf(key);
+        const removed = i >= 0;
+        if (!confirm(`حضور «${projKeyToText(key)}» ${removed ? 'حذف' : 'ثبت'} شود؟`)) return;
+        if (removed) proj.days.splice(i, 1);
+        else { proj.days.push(key); proj.days.sort(); }
+        projUndo = { pid: proj.createdAt, days: before, text: `${projKeyToText(key)} ${removed ? 'حذف' : 'ثبت'} شد` };
+        saveProjects();
+    }
+    function saveProjectDayNote() {
+        const proj = getActiveProject();
+        if (!proj || !projSelDay) return;
+        const txt = document.getElementById('projNoteText').value.trim().slice(0, 500);
+        const hadNote = !!proj.notes[projSelDay];
+        if (!txt && !hadNote) { showMessage('یادداشتی برای ذخیره نیست'); return; }
+        if (!confirm(!txt ? 'یادداشت این روز حذف شود؟' : (hadNote ? 'یادداشت این روز ویرایش شود؟' : 'یادداشت ذخیره شود؟'))) return;
+        if (txt) proj.notes[projSelDay] = txt; else delete proj.notes[projSelDay];
+        projSelDay = null;
+        saveProjects();
+        showMessage(txt ? 'یادداشت ذخیره شد' : 'یادداشت حذف شد');
+    }
+    function undoProjectChange() {
+        if (!projUndo) return;
+        if (!confirm('آخرین تغییر بازگردانده شود؟')) return;
+        const proj = projects.find(p => p.createdAt === projUndo.pid);
+        if (proj) proj.days = projUndo.days;
+        projUndo = null;
+        saveProjects();
+        showMessage('تغییر بازگردانده شد');
+    }
+
+    function addProjectToday() {
+        const proj = getActiveProject();
+        if (!proj) return;
+        const t = projTodayJalali();
+        const key = projDayKey(t[0], t[1], t[2]);
+        if (proj.days.includes(key)) { showMessage('حضور امروز قبلاً ثبت شده است'); return; }
+        if (!confirm('حضور امروز ثبت شود؟')) return;
+        projUndo = { pid: proj.createdAt, days: proj.days.slice(), text: `${projKeyToText(key)} ثبت شد` };
+        proj.days.push(key); proj.days.sort();
+        projCalY = t[0]; projCalM = t[1];
+        saveProjects();
+        showMessage('حضور امروز ثبت شد');
+    }
+
+    function openProjectForm(id) {
+        editingProjectId = (typeof id === 'number') ? id : null;
+        const proj = projects.find(p => p.createdAt === editingProjectId);
+        document.getElementById('projectModalTitle').textContent = proj ? 'ویرایش پروژه' : 'پروژه‌ی جدید';
+        document.getElementById('projectNameInput').value = proj ? proj.name : '';
+        document.getElementById('projectNoteInput').value = proj ? proj.note : '';
+        document.getElementById('addProjectModal').style.zIndex = '700';
+        document.getElementById('addProjectModal').classList.add('active');
+    }
+    function closeProjectForm() {
+        document.getElementById('addProjectModal').classList.remove('active');
+        document.getElementById('addProjectModal').style.zIndex = '';
+        editingProjectId = null;
+    }
+    function submitProject() {
+        const name = document.getElementById('projectNameInput').value.trim().slice(0, 60);
+        const note = document.getElementById('projectNoteInput').value.trim().slice(0, 200);
+        if (!name) { showMessage('نام پروژه را وارد کنید', true); return; }
+        if (!confirm(editingProjectId !== null ? 'تغییرات پروژه ذخیره شود؟' : 'پروژه‌ی جدید ساخته شود؟')) return;
+        if (editingProjectId !== null) {
+            const proj = projects.find(p => p.createdAt === editingProjectId);
+            if (proj) { proj.name = name; proj.note = note; }
+        } else {
+            const proj = { name, note, days: [], notes: {}, createdAt: Date.now() };
+            projects.push(proj);
+            activeProjectId = proj.createdAt;
+        }
+        saveProjects();
+        closeProjectForm();
+        showMessage('پروژه ذخیره شد');
+    }
+    function deleteActiveProject() {
+        const proj = getActiveProject();
+        if (!proj) return;
+        if (!confirm(`پروژه‌ی «${proj.name}» با ${toPersianNumber(proj.days.length)} روز حضور حذف شود؟ این عملیات قابل بازگشت نیست.`)) return;
+        projects = projects.filter(p => p !== proj);
+        activeProjectId = projects.length ? projects[0].createdAt : null;
+        saveProjects();
+        showMessage('پروژه حذف شد');
+    }
+
     // ========== پشتیبان‌گیری و بازیابی ==========
     function exportBackup() {
         try {
-            if (!loans.length && !debts.length && !financeEntries.length && !assets.length && !cashEntries.length && !reminders.length) {
+            if (!loans.length && !debts.length && !financeEntries.length && !assets.length && !cashEntries.length && !reminders.length && !projects.length) {
                 showMessage('هیچ داده‌ای برای پشتیبان‌گیری وجود ندارد', true);
                 return;
             }
@@ -3845,7 +4415,8 @@
                 finance: { entries: financeEntries, archivedMonths: archivedMonths },
                 assets: assets,
                 cash: cashEntries,
-                reminders: reminders
+                reminders: reminders,
+                projects: projects
             };
             const dataStr = JSON.stringify(payload, null, 2);
             const blob = new Blob([dataStr], { type: 'application/json' });
@@ -3921,7 +4492,11 @@
                 const remindersList = (!Array.isArray(parsed) && Array.isArray(parsed.reminders)) ? parsed.reminders : null;
                 const normalizedReminders = remindersList ? remindersList.map(r => normalizeReminder({ ...r })).filter(Boolean) : null;
 
+                const projectsList = (!Array.isArray(parsed) && Array.isArray(parsed.projects)) ? parsed.projects : null;
+                const normalizedProjects = projectsList ? projectsList.map(x => normalizeProject({ ...x })).filter(Boolean) : null;
+
                 const extras = [];
+                if (normalizedProjects) extras.push(`${normalizedProjects.length} پروژه`);
                 if (normalizedDebts) extras.push(`${normalizedDebts.length} قرض/بدهی`);
                 if (normalizedFinanceEntries) extras.push(`${normalizedFinanceEntries.length} تراکنش مالی`);
                 if (normalizedAssets) extras.push(`${normalizedAssets.length} دارایی`);
@@ -3951,6 +4526,11 @@
                     cashEntries = normalizedCash;
                     consolidateCashEntries();
                     saveCash();
+                }
+                if (normalizedProjects) {
+                    projects = normalizedProjects;
+                    activeProjectId = projects.length ? projects[0].createdAt : null;
+                    saveProjects();
                 }
                 if (normalizedReminders) {
                     reminders = normalizedReminders;
@@ -4863,7 +5443,7 @@
         let totalLentRemaining = 0;
         let totalBorrowedRemaining = 0;
         debts.forEach(d => {
-            const remaining = getDebtRemaining(d);
+            const remaining = getDebtValue(d, getDebtRemaining(d));
             if (d.direction === 'lent') totalLentRemaining += remaining;
             else totalBorrowedRemaining += remaining;
         });
@@ -5178,22 +5758,23 @@
                 if (as !== bs) return as - bs;
                 return (a.dueDate || Infinity) - (b.dueDate || Infinity);
             });
-            let totalAmt = 0, totalPaid = 0, totalRem = 0;
+            let totalAmt = 0, totalPaid = 0, totalRem = 0, assetRemVal = 0;
             const body = sorted.map(d => {
                 const paid = getDebtPaid(d), rem = getDebtRemaining(d), settled = isDebtSettled(d);
-                totalAmt += d.amount; totalPaid += paid; totalRem += rem;
+                if (isAssetDebt(d)) assetRemVal += getDebtValue(d, rem);
+                else { totalAmt += d.amount; totalPaid += paid; totalRem += rem; }
                 const overdue = !settled && d.dueDate && d.dueDate < todayStart;
                 return `<tr class="${settled ? 'rpt-paid' : (overdue ? 'rpt-late' : '')}">
-                    <td class="r-name">${escapeHtml(d.person)}${d.note ? ' <span style="color:#555;font-size:9px;">(' + escapeHtml(d.note) + ')</span>' : ''}</td>
-                    <td>${money(d.amount)}</td>
-                    <td>${money(paid)}</td>
-                    <td>${money(rem)}</td>
+                    <td class="r-name">${escapeHtml(d.person)}${isAssetDebt(d) ? ' <span style="color:#555;font-size:9px;">[' + escapeHtml(debtAssetLabel(d)) + ']</span>' : ''}${d.note ? ' <span style="color:#555;font-size:9px;">(' + escapeHtml(d.note) + ')</span>' : ''}</td>
+                    <td>${isAssetDebt(d) ? fmtDebtAmt(d, d.amount) : money(d.amount)}</td>
+                    <td>${isAssetDebt(d) ? fmtDebtAmt(d, paid) : money(paid)}</td>
+                    <td>${isAssetDebt(d) ? fmtDebtAmt(d, rem) : money(rem)}</td>
                     <td>${d.date ? timestampToJalali(d.date) : '—'}</td>
                     <td>${d.dueDate ? timestampToJalali(d.dueDate) : '—'}</td>
                     <td>${settled ? 'تسویه‌شده' : (overdue ? 'سررسید گذشته' : 'باز')}</td>
                 </tr>`;
             }).join('');
-            return { body, totalAmt, totalPaid, totalRem };
+            return { body, totalAmt, totalPaid, totalRem, assetRemVal };
         };
         const debtTable = (title, list) => {
             if (!list.length) return `<h3>${title}</h3><div class="rpt-empty">موردی ثبت نشده است</div>`;
@@ -5202,7 +5783,8 @@
                 <table>
                     <thead><tr><th>نام شخص</th><th>مبلغ</th><th>پرداخت‌شده</th><th>باقی‌مانده</th><th>تاریخ</th><th>سررسید</th><th>وضعیت</th></tr></thead>
                     <tbody>${r.body}
-                        <tr class="rpt-total"><td class="r-name">جمع</td><td>${money(r.totalAmt)}</td><td>${money(r.totalPaid)}</td><td>${money(r.totalRem)}</td><td colspan="3"></td></tr>
+                        <tr class="rpt-total"><td class="r-name">جمع (فقط پول نقد)</td><td>${money(r.totalAmt)}</td><td>${money(r.totalPaid)}</td><td>${money(r.totalRem)}</td><td colspan="3"></td></tr>
+                        ${r.assetRemVal ? `<tr class="rpt-total"><td class="r-name" colspan="3">ارزش تقریبی باقی‌مانده‌ی قرض‌های دارایی</td><td colspan="4">${money(r.assetRemVal)}</td></tr>` : ''}
                     </tbody>
                 </table>`;
         };
@@ -5283,6 +5865,49 @@
             </div>`;
         }
 
+        // ---------- خرید و فروش سرمایه ----------
+        const tradeEntries = financeEntries.filter(isAssetTrade).sort((a, b) => (b.date || 0) - (a.date || 0));
+        let tradeSection = '';
+        if (tradeEntries.length) {
+            let tb = 0, ts = 0;
+            const trRows = tradeEntries.map(e => {
+                if (e.type === 'asset_buy') tb += e.amount; else ts += e.amount;
+                const a = assets.find(x => x.createdAt === e.assetId);
+                return `<tr><td>${e.date ? timestampToJalali(e.date) : '—'}</td><td>${e.type === 'asset_buy' ? 'خرید' : 'فروش'}</td><td class="r-name">${escapeHtml(a ? getAssetLabel(a) : e.title)}</td><td>${toPersianNumber(e.quantity)}</td><td>${money(e.unitPrice)}</td><td>${money(e.amount)}</td><td>${escapeHtml(e.bankName || 'نقد')}</td></tr>`;
+            }).join('');
+            tradeSection = `
+            <div class="rpt-sec">
+                <h2>${supEntries.length ? '۶' : '۵'}. خرید و فروش سرمایه (جدا از درآمد و هزینه)</h2>
+                <table>
+                    <thead><tr><th>تاریخ</th><th>نوع</th><th>سرمایه</th><th>مقدار</th><th>قیمت واحد</th><th>مبلغ (تومان)</th><th>حساب</th></tr></thead>
+                    <tbody>${trRows}
+                        <tr class="rpt-total"><td class="r-name" colspan="5">جمع خرید</td><td colspan="2">${money(tb)}</td></tr>
+                        <tr class="rpt-total"><td class="r-name" colspan="5">جمع فروش</td><td colspan="2">${money(ts)}</td></tr>
+                    </tbody>
+                </table>
+            </div>`;
+        }
+
+        // ---------- حضور در پروژه‌ها ----------
+        let projectSection = '';
+        if (projects.length) {
+            const tj = projTodayJalali();
+            const pRows = projects.map(pr => {
+                const n = pr.days.length;
+                return `<tr><td class="r-name">${escapeHtml(pr.name)}</td><td>${toPersianNumber(n)}</td><td>${toPersianNumber(projMonthCount(pr, tj[0], tj[1]))}</td><td>${n ? projKeyToText(pr.days[0]) : '—'}</td><td>${n ? projKeyToText(pr.days[n - 1]) : '—'}</td></tr>`;
+            }).join('');
+            const allDays = projects.reduce((a, pr) => a + pr.days.length, 0);
+            const secNo = 4 + (supEntries.length ? 1 : 0) + (tradeEntries.length ? 1 : 0) + 1;
+            projectSection = `
+            <div class="rpt-sec">
+                <h2>${toPersianNumber(secNo)}. حضور در پروژه‌ها</h2>
+                <table>
+                    <thead><tr><th>پروژه</th><th>مجموع روزها</th><th>${JALALI_MONTH_NAMES[tj[1] - 1]} ${toPersianNumber(tj[0])}</th><th>اولین حضور</th><th>آخرین حضور</th></tr></thead>
+                    <tbody>${pRows}<tr class="rpt-total"><td class="r-name">جمع کل</td><td>${toPersianNumber(allDays)}</td><td colspan="3"></td></tr></tbody>
+                </table>
+            </div>`;
+        }
+
         // ---------- مونتاژ ----------
         const nw = S.netWorth;
         return `<div class="rpt-wrap">
@@ -5326,6 +5951,10 @@
             </div>
 
             ${supportSection}
+
+            ${tradeSection}
+
+            ${projectSection}
 
             <div class="rpt-foot">این گزارش در تاریخ ${dateStr} ساعت ${timeStr} از اطلاعات ذخیره‌شده در برنامه تهیه شده است. مبالغ به تومان.</div>
         </div>`;
@@ -5541,8 +6170,8 @@
                         <span class="debt-tag ${debt.direction}">${directionLabel}</span>
                     </div>
                     <div class="debt-amounts">
-                        <span>مبلغ: <span class="val">${formatCurrency(debt.amount)}</span> تومان</span>
-                        ${!settled ? `<span>باقی‌مانده: <span class="val">${formatCurrency(remaining)}</span> تومان</span>` : ''}
+                        <span>${isAssetDebt(debt) ? 'مقدار' : 'مبلغ'}: <span class="val">${fmtDebtAmt(debt, debt.amount)}</span>${isAssetDebt(debt) ? ' <span class="finance-bank-tag">' + escapeHtml(debtAssetLabel(debt)) + '</span>' : ''}</span>
+                        ${!settled ? `<span>باقی‌مانده: <span class="val">${fmtDebtAmt(debt, remaining)}</span></span>` : ''}
                     </div>
                     ${dueHtml}
                     ${settled ? `<span class="debt-settled-tag">${ICON_CHECK} تسویه‌شده در ${timestampToJalali(getDebtSettledDate(debt))}</span>` : ''}
@@ -5564,9 +6193,12 @@
         const el = document.getElementById('debtsSummary');
         if (!el) return;
         let totalLent = 0, totalBorrowed = 0;
+        let hasAssetDebt = false;
         debts.forEach(debt => {
-            const remaining = getDebtRemaining(debt);
-            if (remaining <= 0) return;
+            const remainingQty = getDebtRemaining(debt);
+            if (remainingQty <= 0) return;
+            if (isAssetDebt(debt)) hasAssetDebt = true;
+            const remaining = getDebtValue(debt, remainingQty);
             if (debt.direction === 'lent') totalLent += remaining;
             else totalBorrowed += remaining;
         });
@@ -5579,6 +6211,7 @@
                 <span class="label">مجموع بدهی من (باقی‌مانده)</span>
                 <span class="value yellow">${formatCurrency(totalBorrowed)} تومان</span>
             </div>
+            ${hasAssetDebt ? '<div style="grid-column:1 / -1;font-size:0.6rem;color:#7a7e70;">جمع‌ها شامل ارزش تقریبی قرض‌های دارایی (مقدار × قیمت واحد) هم هست.</div>' : ''}
         `;
     }
 
@@ -5602,7 +6235,14 @@
             title.textContent = 'ویرایش قرض / بدهی';
             document.getElementById('debtPersonInput').value = debt.person || '';
             document.getElementById('debtDirectionInput').value = debt.direction;
-            document.getElementById('debtAmountInput').value = debt.amount ? formatAmountInputValue(debt.amount) : '';
+            document.getElementById('debtKindInput').value = isAssetDebt(debt) ? 'asset' : 'cash';
+            document.getElementById('debtAmountInput').value = (!isAssetDebt(debt) && debt.amount) ? formatAmountInputValue(debt.amount) : '';
+            document.getElementById('debtAssetTypeInput').value = debt.assetType || 'gold_used';
+            document.getElementById('debtAssetNameInput').value = debt.assetName || '';
+            document.getElementById('debtAssetUnitInput').value = debt.assetUnit || '';
+            document.getElementById('debtQtyInput').value = isAssetDebt(debt) ? debt.amount : '';
+            document.getElementById('debtAssetPriceInput').value = debt.unitPrice ? formatAmountInputValue(debt.unitPrice) : '';
+            document.getElementById('debtApplyAssetInput').checked = debt.assetApplied === true;
             document.getElementById('debtDateInput').value = debt.date ? timestampToJalaliAscii(debt.date) : '';
             document.getElementById('debtDueDateInput').value = debt.dueDate ? timestampToJalaliAscii(debt.dueDate) : '';
             document.getElementById('debtNoteInput').value = debt.note || '';
@@ -5614,13 +6254,42 @@
             document.getElementById('debtBankNameInput').value = '';
             document.getElementById('debtPersonInput').value = '';
             document.getElementById('debtDirectionInput').value = 'lent';
+            document.getElementById('debtKindInput').value = 'cash';
             document.getElementById('debtAmountInput').value = '';
+            document.getElementById('debtAssetTypeInput').value = 'gold_used';
+            document.getElementById('debtAssetNameInput').value = '';
+            document.getElementById('debtAssetUnitInput').value = '';
+            document.getElementById('debtQtyInput').value = '';
+            document.getElementById('debtAssetPriceInput').value = '';
+            document.getElementById('debtApplyAssetInput').checked = true;
             document.getElementById('debtDateInput').value = timestampToJalaliAscii(Date.now());
             document.getElementById('debtDueDateInput').value = '';
             document.getElementById('debtNoteInput').value = '';
         }
-        updateDebtCashForm();
+        updateDebtKindForm(editingDebtIndex === null);
         modal.classList.add('active');
+    }
+
+    // نمایش فیلدهای مناسب: پول نقد یا دارایی
+    function updateDebtKindForm(prefillPrice) {
+        const isAsset = document.getElementById('debtKindInput').value === 'asset';
+        const isLent = document.getElementById('debtDirectionInput').value !== 'borrowed';
+        const t = document.getElementById('debtAssetTypeInput').value;
+        document.getElementById('debtAmountGroup').style.display = isAsset ? 'none' : '';
+        document.getElementById('debtAssetGroup').style.display = isAsset ? '' : 'none';
+        document.getElementById('debtCashGroup').style.display = isAsset ? 'none' : '';
+        document.getElementById('debtAssetApplyGroup').style.display = isAsset ? '' : 'none';
+        document.getElementById('debtAssetNameGroup').style.display = (isAsset && t === 'custom') ? '' : 'none';
+        document.getElementById('debtAssetUnitGroup').style.display = (isAsset && t === 'custom') ? '' : 'none';
+        document.getElementById('debtApplyAssetLabel').textContent = isLent ? 'از سرمایه‌ها کم شود (دارایی را به او دادم)' : 'به سرمایه‌ها اضافه شود (دارایی را از او گرفتم)';
+        const unit = (t === 'custom') ? (document.getElementById('debtAssetUnitInput').value.trim() || 'واحد') : (ASSET_TYPE_INFO[t] || ASSET_TYPE_INFO.gold_used).unitLabel;
+        document.getElementById('debtQtyLabel').textContent = `مقدار (${unit})`;
+        if (isAsset && prefillPrice && !document.getElementById('debtAssetPriceInput').value) {
+            const probe = { assetType: t, assetName: document.getElementById('debtAssetNameInput').value.trim(), assetUnit: document.getElementById('debtAssetUnitInput').value.trim() };
+            const row = assets.find(a => matchesDebtAsset(a, probe));
+            if (row && row.unitPrice) document.getElementById('debtAssetPriceInput').value = formatAmountInputValue(row.unitPrice);
+        }
+        updateDebtCashForm();
     }
 
     function updateDebtCashForm() {
@@ -5647,13 +6316,30 @@
     function submitDebt() {
         const person = document.getElementById('debtPersonInput').value.trim();
         const direction = document.getElementById('debtDirectionInput').value === 'borrowed' ? 'borrowed' : 'lent';
-        const amount = parseAmountInput(document.getElementById('debtAmountInput').value);
+        const kind = document.getElementById('debtKindInput').value === 'asset' ? 'asset' : 'cash';
         const dateStr = document.getElementById('debtDateInput').value.trim();
         const dueDateStr = document.getElementById('debtDueDateInput').value.trim();
         const note = document.getElementById('debtNoteInput').value.trim().slice(0, 200);
 
         if (!person) { showMessage('نام شخص را وارد کنید', true); return; }
-        if (!amount || amount <= 0) { showMessage('مبلغ معتبر وارد کنید', true); return; }
+
+        let amount, assetType = 'gold_used', assetName = '', assetUnit = '', unitPrice = 0;
+        if (kind === 'asset') {
+            assetType = document.getElementById('debtAssetTypeInput').value;
+            if (assetType !== 'gold_used' && assetType !== 'ayar_fund' && assetType !== 'custom') assetType = 'gold_used';
+            if (assetType === 'custom') {
+                assetName = document.getElementById('debtAssetNameInput').value.trim().slice(0, 60);
+                assetUnit = document.getElementById('debtAssetUnitInput').value.trim().slice(0, 20);
+                if (!assetName) { showMessage('نام دارایی را وارد کنید', true); return; }
+            }
+            const qtyRaw = String(document.getElementById('debtQtyInput').value).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+            amount = Math.round((parseFloat(qtyRaw) || 0) * 1e6) / 1e6;
+            unitPrice = parseAmountInput(document.getElementById('debtAssetPriceInput').value);
+            if (!amount || amount <= 0) { showMessage('مقدار معتبر وارد کنید', true); return; }
+        } else {
+            amount = parseAmountInput(document.getElementById('debtAmountInput').value);
+            if (!amount || amount <= 0) { showMessage('مبلغ معتبر وارد کنید', true); return; }
+        }
 
         let date = null;
         if (dateStr) {
@@ -5666,26 +6352,48 @@
             if (dueDate === null) { showMessage('تاریخ سررسید نامعتبر است', true); return; }
         }
 
-        const applyCash = document.getElementById('debtApplyCashInput').checked;
+        const applyCash = kind === 'cash' && document.getElementById('debtApplyCashInput').checked;
         const cashBankName = applyCash ? normalizeBankName(document.getElementById('debtBankNameInput').value).slice(0, 60) : '';
+        const applyAsset = kind === 'asset' && document.getElementById('debtApplyAssetInput').checked;
+
+        const draft = { person, direction, kind, amount, date, dueDate, note, cashApplied: applyCash, cashBankName, assetType, assetName, assetUnit, unitPrice, assetApplied: applyAsset };
+        // طلب از جنس دارایی: باید همان مقدار در سرمایه‌ها موجود باشد
+        const lentShort = d => isAssetDebt(d) && d.assetApplied && d.direction === 'lent' && debtAssetHolding(d) + 1e-9 < d.amount;
+        const shortMsg = d => `برای ثبت این طلب باید دست‌کم ${toPersianNumber(d.amount)} ${debtUnitLabel(d)} «${debtAssetLabel(d)}» در بخش سرمایه (در یک ردیف) داشته باشید. یا تیک «از سرمایه‌ها کم شود» را بردارید.`;
 
         if (editingDebtIndex !== null) {
             const oldDebt = debts[editingDebtIndex];
+            if ((oldDebt.payments || []).length) {
+                const changedKind = oldDebt.kind !== kind;
+                const changedAsset = kind === 'asset' && (oldDebt.assetType !== assetType || (assetType === 'custom' && (oldDebt.assetName !== assetName || oldDebt.assetUnit !== assetUnit)));
+                if (changedKind || changedAsset) { showMessage('این رکورد پرداخت دارد؛ برای تغییر جنس قرض، اول پرداخت‌ها را حذف کنید', true); return; }
+            }
             applyDebtPrincipalToCash(oldDebt, -1);
-            const updated = { ...oldDebt, person, direction, amount, date, dueDate, note, cashApplied: applyCash, cashBankName };
+            applyDebtPrincipalToAsset(oldDebt, -1);
+            const updated = { ...oldDebt, ...draft, assetRefId: oldDebt.assetRefId };
+            if (lentShort(updated)) {
+                applyDebtPrincipalToCash(oldDebt, 1);
+                applyDebtPrincipalToAsset(oldDebt, 1);
+                showMessage(shortMsg(updated), true);
+                return;
+            }
             debts[editingDebtIndex] = updated;
             applyDebtPrincipalToCash(updated, 1);
+            applyDebtPrincipalToAsset(updated, 1);
             saveCash();
+            saveAssets();
             saveDebts();
             closeAddDebtModal();
             showMessage(`اطلاعات «${person}» ویرایش شد`);
         } else {
-            const newDebt = { person, direction, amount, date, dueDate, note, payments: [], createdAt: Date.now(), cashApplied: applyCash, cashBankName };
+            const newDebt = { ...draft, payments: [], createdAt: Date.now(), assetRefId: null };
+            if (lentShort(newDebt)) { showMessage(shortMsg(newDebt), true); return; }
             debts.push(newDebt);
             if (applyCash) { applyDebtPrincipalToCash(newDebt, 1); saveCash(); }
+            if (applyAsset) { applyDebtPrincipalToAsset(newDebt, 1); saveAssets(); }
             saveDebts();
             closeAddDebtModal();
-            showMessage(`«${person}» با موفقیت ثبت شد` + (applyCash ? (direction === 'lent' ? ' و از نقدینگی کم شد' : ' و به نقدینگی اضافه شد') : ''));
+            showMessage(`«${person}» با موفقیت ثبت شد` + (applyCash ? (direction === 'lent' ? ' و از نقدینگی کم شد' : ' و به نقدینگی اضافه شد') : '') + (applyAsset ? (direction === 'lent' ? ' و از سرمایه‌ها کم شد' : ' و به سرمایه‌ها اضافه شد') : ''));
         }
     }
 
@@ -5705,8 +6413,8 @@
             paymentsHtml = '<div class="payment-list">' + sortedPayments.map(({ p, pIndex }) => `
                 <div class="payment-item">
                     <div>
-                        <div class="payment-amount">${formatCurrency(p.amount)} تومان</div>
-                        <div class="payment-date">${timestampToJalali(p.date)}${p.cashApplied ? ' — ' + (debt.direction === 'lent' ? 'به ' : 'از ') + escapeHtml(p.bankName || 'نقد') : ''}${p.note ? ' — ' + escapeHtml(p.note) : ''}</div>
+                        <div class="payment-amount">${fmtDebtAmt(debt, p.amount)}</div>
+                        <div class="payment-date">${timestampToJalali(p.date)}${p.cashApplied ? ' — ' + (debt.direction === 'lent' ? 'به ' : 'از ') + escapeHtml(p.bankName || 'نقد') : ''}${p.assetApplied ? ' — ' + (debt.direction === 'lent' ? 'به سرمایه‌ها اضافه شد' : 'از سرمایه‌ها کم شد') : ''}${p.note ? ' — ' + escapeHtml(p.note) : ''}</div>
                     </div>
                     <button class="payment-del-btn" data-debt-index="${index}" data-payment-index="${pIndex}">${ICON_TRASH}</button>
                 </div>
@@ -5725,17 +6433,26 @@
                     <span class="value ${debt.direction === 'lent' ? 'green' : 'yellow'}">${directionLabel}</span>
                 </div>
                 <div class="detail-info-item">
-                    <span class="label">مبلغ اصلی</span>
-                    <span class="value">${formatCurrency(debt.amount)} تومان</span>
+                    <span class="label">${isAssetDebt(debt) ? 'مقدار اصلی' : 'مبلغ اصلی'}</span>
+                    <span class="value">${fmtDebtAmt(debt, debt.amount)}</span>
                 </div>
                 <div class="detail-info-item">
                     <span class="label">پرداخت‌شده</span>
-                    <span class="value green">${formatCurrency(getDebtPaid(debt))} تومان</span>
+                    <span class="value green">${fmtDebtAmt(debt, getDebtPaid(debt))}</span>
                 </div>
                 <div class="detail-info-item">
                     <span class="label">باقی‌مانده</span>
-                    <span class="value ${settled ? 'green' : 'yellow'}">${formatCurrency(remaining)} تومان</span>
+                    <span class="value ${settled ? 'green' : 'yellow'}">${fmtDebtAmt(debt, remaining)}</span>
                 </div>
+                ${isAssetDebt(debt) ? `
+                <div class="detail-info-item">
+                    <span class="label">نوع دارایی</span>
+                    <span class="value">${escapeHtml(debtAssetLabel(debt))}</span>
+                </div>
+                <div class="detail-info-item" style="grid-column:1 / -1;">
+                    <span class="label">ارزش تقریبی باقی‌مانده${getDebtUnitPrice(debt) ? ` (قیمت واحد ${formatCurrency(getDebtUnitPrice(debt))})` : ''}</span>
+                    <span class="value">${getDebtUnitPrice(debt) ? formatCurrency(getDebtValue(debt, remaining)) + ' تومان' : 'قیمت واحد ثبت نشده'}</span>
+                </div>` : ''}
                 <div class="detail-info-item">
                     <span class="label">تاریخ</span>
                     <span class="value">${debt.date ? timestampToJalali(debt.date) : '—'}</span>
@@ -5800,16 +6517,28 @@
         const debt = debts[index];
         if (!debt) return;
         const remaining = getDebtRemaining(debt);
-        document.getElementById('paymentAmountInput').value = remaining ? formatAmountInputValue(remaining) : '';
+        const isLent = debt.direction === 'lent';
+        const isAsset = isAssetDebt(debt);
+        document.getElementById('paymentAmountGroup').style.display = isAsset ? 'none' : '';
+        document.getElementById('paymentCashGroup').style.display = isAsset ? 'none' : '';
+        document.getElementById('paymentQtyGroup').style.display = isAsset ? '' : 'none';
+        document.getElementById('paymentAssetGroup').style.display = isAsset ? '' : 'none';
         document.getElementById('paymentDateInput').value = timestampToJalaliAscii(Date.now());
         document.getElementById('paymentNoteInput').value = '';
-        document.getElementById('paymentRemainingHint').textContent = `مبلغ پرداخت‌شده (باقی‌مانده: ${formatCurrency(remaining)} تومان)`;
-        const isLent = debt.direction === 'lent';
-        document.getElementById('paymentApplyCashInput').checked = true;
-        document.getElementById('paymentApplyCashLabel').textContent = isLent ? 'به نقدینگی اضافه شود (طلب را پس گرفتم)' : 'از نقدینگی کم شود (بدهی را پرداختم)';
-        document.getElementById('paymentBankLabel').textContent = isLent ? 'به حساب (مقصد) — خالی بماند یعنی نقد' : 'از حساب (مبدأ) — خالی بماند یعنی نقد';
-        document.getElementById('paymentBankNameInput').value = '';
-        document.getElementById('paymentBankGroup').style.display = '';
+        if (isAsset) {
+            document.getElementById('paymentQtyInput').value = remaining || '';
+            document.getElementById('paymentQtyHint').textContent = `مقدار پرداخت‌شده (باقی‌مانده: ${fmtDebtAmt(debt, remaining)})`;
+            document.getElementById('paymentApplyAssetInput').checked = debt.assetApplied === true;
+            document.getElementById('paymentApplyAssetLabel').textContent = isLent ? 'به سرمایه‌ها اضافه شود (دارایی را پس گرفتم)' : 'از سرمایه‌ها کم شود (دارایی را پس دادم)';
+        } else {
+            document.getElementById('paymentAmountInput').value = remaining ? formatAmountInputValue(remaining) : '';
+            document.getElementById('paymentRemainingHint').textContent = `مبلغ پرداخت‌شده (باقی‌مانده: ${formatCurrency(remaining)} تومان)`;
+            document.getElementById('paymentApplyCashInput').checked = true;
+            document.getElementById('paymentApplyCashLabel').textContent = isLent ? 'به نقدینگی اضافه شود (طلب را پس گرفتم)' : 'از نقدینگی کم شود (بدهی را پرداختم)';
+            document.getElementById('paymentBankLabel').textContent = isLent ? 'به حساب (مقصد) — خالی بماند یعنی نقد' : 'از حساب (مبدأ) — خالی بماند یعنی نقد';
+            document.getElementById('paymentBankNameInput').value = '';
+            document.getElementById('paymentBankGroup').style.display = '';
+        }
         document.getElementById('addPaymentModal').classList.add('active');
     }
 
@@ -5832,12 +6561,19 @@
         if (idx === null || idx === undefined) return;
         const debt = debts[idx];
         if (!debt) return;
+        const isAsset = isAssetDebt(debt);
 
-        const amount = parseAmountInput(document.getElementById('paymentAmountInput').value);
+        let amount;
+        if (isAsset) {
+            const raw = String(document.getElementById('paymentQtyInput').value).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+            amount = Math.round((parseFloat(raw) || 0) * 1e6) / 1e6;
+        } else {
+            amount = parseAmountInput(document.getElementById('paymentAmountInput').value);
+        }
         const dateStr = document.getElementById('paymentDateInput').value.trim();
         const note = document.getElementById('paymentNoteInput').value.trim().slice(0, 100);
 
-        if (!amount || amount <= 0) { showMessage('مبلغ پرداخت را وارد کنید', true); return; }
+        if (!amount || amount <= 0) { showMessage(isAsset ? 'مقدار پرداخت را وارد کنید' : 'مبلغ پرداخت را وارد کنید', true); return; }
         let date = Date.now();
         if (dateStr) {
             const ts = jalaliStrToTimestamp(dateStr);
@@ -5845,15 +6581,22 @@
             date = ts;
         }
 
-        const applyCash = document.getElementById('paymentApplyCashInput').checked;
+        const applyCash = !isAsset && document.getElementById('paymentApplyCashInput').checked;
         const bankName = applyCash ? normalizeBankName(document.getElementById('paymentBankNameInput').value).slice(0, 60) : '';
-        const payment = { amount, date, note, cashApplied: applyCash, bankName };
+        const applyAsset = isAsset && document.getElementById('paymentApplyAssetInput').checked;
+        if (applyAsset && debt.direction === 'borrowed' && debtAssetHolding(debt) + 1e-9 < amount) {
+            showMessage(`برای پس دادن، موجودی «${debtAssetLabel(debt)}» در سرمایه‌ها کافی نیست (موجودی: ${toPersianNumber(debtAssetHolding(debt))} ${debtUnitLabel(debt)})`, true);
+            return;
+        }
+        const payment = { amount, date, note, cashApplied: applyCash, bankName, assetApplied: applyAsset };
         debt.payments.push(payment);
         if (applyCash) { applyDebtPaymentToCash(debt, payment, 1); saveCash(); }
+        if (applyAsset) { applyDebtPaymentToAsset(debt, payment, 1); saveAssets(); }
         saveDebts();
         closeAddPaymentModal();
-        const cashMsg = applyCash ? (debt.direction === 'lent' ? ' و به نقدینگی اضافه شد' : ' و از نقدینگی کم شد') : '';
-        showMessage((isDebtSettled(debt) ? 'پرداخت ثبت شد و به‌طور کامل تسویه شد' : 'پرداخت با موفقیت ثبت شد') + cashMsg);
+        const effMsg = applyCash ? (debt.direction === 'lent' ? ' و به نقدینگی اضافه شد' : ' و از نقدینگی کم شد')
+            : (applyAsset ? (debt.direction === 'lent' ? ' و به سرمایه‌ها اضافه شد' : ' و از سرمایه‌ها کم شد') : '');
+        showMessage((isDebtSettled(debt) ? 'پرداخت ثبت شد و به‌طور کامل تسویه شد' : 'پرداخت با موفقیت ثبت شد') + effMsg);
 
         if (document.getElementById('debtDetailModal').classList.contains('active')) {
             openDebtDetail(idx);
@@ -5865,8 +6608,10 @@
         if (!debt || !debt.payments || !debt.payments[paymentIndex]) return;
         const pay = debt.payments[paymentIndex];
         const hasCash = pay.cashApplied === true;
-        if (!confirm(hasCash ? 'این پرداخت حذف شود؟ اثرش روی نقدینگی هم برگردانده می‌شود.' : 'این پرداخت حذف شود؟')) return;
+        const hasAsset = pay.assetApplied === true;
+        if (!confirm(hasCash ? 'این پرداخت حذف شود؟ اثرش روی نقدینگی هم برگردانده می‌شود.' : (hasAsset ? 'این پرداخت حذف شود؟ اثرش روی سرمایه‌ها هم برگردانده می‌شود.' : 'این پرداخت حذف شود؟'))) return;
         if (hasCash) { applyDebtPaymentToCash(debt, pay, -1); saveCash(); }
+        if (hasAsset) { applyDebtPaymentToAsset(debt, pay, -1); saveAssets(); }
         debt.payments.splice(paymentIndex, 1);
         saveDebts();
         openDebtDetail(debtIndex);
@@ -5877,10 +6622,13 @@
         if (!debt) return;
         if (!confirm(`آیا از حذف رکورد «${debt.person}» مطمئن هستید؟ این عملیات قابل بازگشت نیست.`)) return;
         const hasCashEffect = debt.cashApplied === true || (debt.payments || []).some(p => p.cashApplied === true);
-        if (hasCashEffect && confirm('این رکورد روی نقدینگی اثر گذاشته است.\n\nOK = اثرش (مبلغ اصلی و پرداخت‌ها) از نقدینگی برگردانده شود، مثل اینکه اشتباهی ثبت شده بود.\nCancel = نقدینگی دست‌نخورده بماند، مثل پاک‌سازی یک رکورد تسویه‌شده.')) {
-            (debt.payments || []).forEach(pay => applyDebtPaymentToCash(debt, pay, -1));
+        const hasAssetEffect = debt.assetApplied === true || (debt.payments || []).some(p => p.assetApplied === true);
+        if ((hasCashEffect || hasAssetEffect) && confirm(`این رکورد روی ${hasAssetEffect ? 'سرمایه‌ها' : 'نقدینگی'} اثر گذاشته است.\n\nOK = اثرش (مقدار اصلی و پرداخت‌ها) برگردانده شود، مثل اینکه اشتباهی ثبت شده بود.\nCancel = دست‌نخورده بماند، مثل پاک‌سازی یک رکورد تسویه‌شده.`)) {
+            (debt.payments || []).forEach(pay => { applyDebtPaymentToCash(debt, pay, -1); applyDebtPaymentToAsset(debt, pay, -1); });
             applyDebtPrincipalToCash(debt, -1);
+            applyDebtPrincipalToAsset(debt, -1);
             saveCash();
+            saveAssets();
         }
         debts.splice(index, 1);
         saveDebts();
@@ -5913,6 +6661,7 @@
     function buildDebtFlowEntries() {
         const list = [];
         debts.forEach(d => {
+            if (isAssetDebt(d)) return; // قرض‌های دارایی پول نیستند و در آمار نقدی نمی‌آیند
             const isLent = d.direction === 'lent';
             const tag = isLent ? 'بستانکاری' : 'بدهی';
             const settled = isDebtSettled(d);
@@ -5944,16 +6693,18 @@
         const groups = {};
         financeEntries.forEach((entry, index) => {
             const key = getMonthKey(entry.date) || 'نامشخص';
-            if (!groups[key]) groups[key] = { income: 0, expense: 0, supportIn: 0, debtIn: 0, debtOut: 0, entries: [] };
+            if (!groups[key]) groups[key] = { income: 0, expense: 0, supportIn: 0, tradeBuy: 0, tradeSell: 0, debtIn: 0, debtOut: 0, entries: [] };
             if (entry.type === 'income') groups[key].income += entry.amount;
             else if (entry.type === 'expense') groups[key].expense += entry.amount;
             else if (entry.type === 'support') groups[key].supportIn += entry.amount;
+            else if (entry.type === 'asset_buy') groups[key].tradeBuy += entry.amount;
+            else if (entry.type === 'asset_sell') groups[key].tradeSell += entry.amount;
             groups[key].entries.push({ entry, index });
         });
         // ردیف‌های بستانکاری/بدهی (مبلغ اصلی و پرداخت‌ها) همیشه در ماه تاریخ خودشان می‌مانند، حتی بعد از تسویه
         buildDebtFlowEntries().forEach(v => {
             const key = getMonthKey(v.date) || 'نامشخص';
-            if (!groups[key]) groups[key] = { income: 0, expense: 0, supportIn: 0, debtIn: 0, debtOut: 0, entries: [], pseudo: false };
+            if (!groups[key]) groups[key] = { income: 0, expense: 0, supportIn: 0, tradeBuy: 0, tradeSell: 0, debtIn: 0, debtOut: 0, entries: [], pseudo: false };
             if (v.flow > 0) groups[key].debtIn += v.amount; else groups[key].debtOut += v.amount;
             groups[key].entries.push({ entry: v, index: -1 });
         });
@@ -6003,13 +6754,13 @@
                 ` : `
                     <div class="finance-entry-item">
                         <div>
-                            <div><span class="finance-tag ${entry.type}">${entry.type === 'income' ? 'درآمد' : (entry.type === 'transfer' ? 'جابجایی' : (entry.type === 'support' ? 'دریافت برای قسط' : 'هزینه'))}</span> ${entry.type === 'transfer'
+                            <div><span class="finance-tag ${entry.type}">${entry.type === 'income' ? 'درآمد' : (entry.type === 'transfer' ? 'جابجایی' : (entry.type === 'support' ? 'دریافت برای قسط' : (entry.type === 'asset_buy' ? 'خرید سرمایه' : (entry.type === 'asset_sell' ? 'فروش سرمایه' : 'هزینه'))))}</span> ${entry.type === 'transfer'
                                 ? `<span class="finance-entry-title">${escapeHtml(entry.bankName || 'نقد')} ← ${escapeHtml(entry.toBankName || 'نقد')}</span>${entry.title && entry.title !== 'جابجایی بین حساب‌ها' ? ' <span class="finance-bank-tag">' + escapeHtml(entry.title) + '</span>' : ''}`
-                                : `<span class="finance-entry-title">${escapeHtml(entry.title)}</span>${entry.bankName ? ` <span class="finance-bank-tag">${ICON_BANK} ${escapeHtml(entry.bankName)}</span>` : ''}${(entry.type === 'support' && getLoanNameById(entry.loanId)) ? ` <span class="finance-bank-tag">وام: ${escapeHtml(getLoanNameById(entry.loanId))}</span>` : ''}`}</div>
+                                : `<span class="finance-entry-title">${escapeHtml(entry.title)}</span>${entry.bankName ? ` <span class="finance-bank-tag">${ICON_BANK} ${escapeHtml(entry.bankName)}</span>` : ''}${(entry.type === 'support' && getLoanNameById(entry.loanId)) ? ` <span class="finance-bank-tag">وام: ${escapeHtml(getLoanNameById(entry.loanId))}</span>` : ''}${isAssetTrade(entry) ? ` <span class="finance-bank-tag">قیمت واحد: ${formatCurrency(entry.unitPrice)}</span>` : ''}`}</div>
                             <div class="finance-entry-meta">${entry.date ? timestampToJalali(entry.date) : '—'}${entry.note ? ' — ' + escapeHtml(entry.note) : ''}</div>
                         </div>
                         <div style="display:flex;align-items:center;gap:6px;">
-                            <span class="finance-entry-amount ${entry.type}">${(entry.type === 'income' || entry.type === 'support') ? '+' : (entry.type === 'transfer' ? '⇄ ' : '−')}${formatCurrency(entry.amount)}</span>
+                            <span class="finance-entry-amount ${entry.type}">${(entry.type === 'income' || entry.type === 'support' || entry.type === 'asset_sell') ? '+' : (entry.type === 'transfer' ? '⇄ ' : '−')}${formatCurrency(entry.amount)}</span>
                             <button class="finance-edit-btn" data-index="${index}">${ICON_EDIT}</button>
                             <button class="finance-del-btn" data-index="${index}">${ICON_TRASH}</button>
                         </div>
@@ -6027,6 +6778,7 @@
                                 <span class="fm-expense">−${formatCurrency(group.expense)}</span>
                                 <span class="fm-net ${net >= 0 ? 'positive' : 'negative'}">خالص: ${net >= 0 ? '+' : '−'}${formatCurrency(Math.abs(net))}</span>
                             </div>`}
+                            ${(group.tradeBuy || group.tradeSell) ? `<div class="finance-month-totals"><span class="fm-trade">خرید و فروش سرمایه (جدا از آمار): خرید −${formatCurrency(group.tradeBuy)} · فروش +${formatCurrency(group.tradeSell)}</span></div>` : ''}
                             ${group.supportIn ? `<div class="finance-month-totals"><span class="fm-support">دریافت برای قسط (جدا از آمار): +${formatCurrency(group.supportIn)}</span></div>` : ''}
                             ${(group.debtIn || group.debtOut) ? `<div class="finance-month-totals"><span class="fm-debt">بستانکاری/بدهی (جدا از آمار): ورود +${formatCurrency(group.debtIn)} · خروج −${formatCurrency(group.debtOut)}</span></div>` : ''}
                         </div>
@@ -6085,11 +6837,13 @@
             if (archivedMonths.includes(key)) return s;
             return entry.type === 'expense' ? s + entry.amount : s;
         }, 0);
-        let supportIn = 0;
+        let supportIn = 0, tradeBuy = 0, tradeSell = 0;
         financeEntries.forEach(e => {
-            if (e.type !== 'support') return;
             const k = getMonthKey(e.date) || 'نامشخص';
-            if (!archivedMonths.includes(k)) supportIn += e.amount || 0;
+            if (archivedMonths.includes(k)) return;
+            if (e.type === 'support') supportIn += e.amount || 0;
+            else if (e.type === 'asset_buy') tradeBuy += e.amount || 0;
+            else if (e.type === 'asset_sell') tradeSell += e.amount || 0;
         });
         let debtIn = 0, debtOut = 0;
         buildDebtFlowEntries().forEach(v => {
@@ -6106,6 +6860,10 @@
             <div class="detail-info-item">
                 <span class="label">مجموع هزینه (ماه‌های فعال)</span>
                 <span class="value yellow">${formatCurrency(totalExpense)} تومان</span>
+            </div>
+            <div class="detail-info-item" style="grid-column:1 / -1;">
+                <span class="label">خرید و فروش سرمایه (ماه‌های فعال) <span style="font-size:0.55rem;color:#7a7e70;">(جدا از درآمد و هزینه)</span></span>
+                <span class="value" style="color:#b59ad8;">خرید −${formatCurrency(tradeBuy)} · فروش +${formatCurrency(tradeSell)} تومان</span>
             </div>
             <div class="detail-info-item" style="grid-column:1 / -1;">
                 <span class="label">دریافت برای قسط (ماه‌های فعال) <span style="font-size:0.55rem;color:#7a7e70;">(جدا از درآمد و هزینه)</span></span>
@@ -6145,7 +6903,7 @@
         document.getElementById('financeModal').classList.remove('active');
     }
 
-    function openAddFinanceModal(editIndex) {
+    function openAddFinanceModal(editIndex, preset) {
         editingFinanceIndex = (typeof editIndex === 'number') ? editIndex : null;
         const modal = document.getElementById('addFinanceModal');
         const title = document.getElementById('financeModalTitle');
@@ -6165,7 +6923,7 @@
             document.getElementById('financeNoteInput').value = entry.note || '';
         } else {
             title.textContent = 'افزودن تراکنش';
-            typeInput.value = 'expense';
+            typeInput.value = (preset && preset.type) ? preset.type : 'expense';
             document.getElementById('financeTitleInput').value = '';
             document.getElementById('financeAmountInput').value = '';
             document.getElementById('financeBankNameInput').value = '';
@@ -6175,7 +6933,64 @@
             document.getElementById('financeNoteInput').value = '';
         }
         updateFinanceFormForType();
+        const tNow = typeInput.value;
+        if (tNow === 'asset_buy' || tNow === 'asset_sell') {
+            const src = (editingFinanceIndex !== null) ? financeEntries[editingFinanceIndex] : (preset || {});
+            fillFinanceAssetSelect(tNow, (typeof src.assetId === 'number') ? src.assetId : null);
+            document.getElementById('financeTradeQtyInput').value = src.quantity ? src.quantity : '';
+            document.getElementById('financeTradePriceInput').value = src.unitPrice ? formatAmountInputValue(src.unitPrice) : '';
+            onFinanceAssetChange(editingFinanceIndex === null);
+        }
+        modal.style.zIndex = '700'; // روی مودال سرمایه هم بیاید (وقتی از کارت سرمایه باز می‌شود)
         modal.classList.add('active');
+    }
+
+    function fillFinanceAssetSelect(mode, selectedId) {
+        const sel = document.getElementById('financeAssetInput');
+        const opts = [];
+        const list = assets.filter(a => mode === 'asset_buy' || (a.quantity || 0) > 0 || a.createdAt === selectedId);
+        list.forEach(a => {
+            opts.push(`<option value="${a.createdAt}">${escapeHtml(getAssetLabel(a))} — موجودی ${toPersianNumber(a.quantity)} ${escapeHtml(getAssetUnitLabel(a))}</option>`);
+        });
+        if (mode === 'asset_buy') opts.push('<option value="__new__">＋ سرمایه‌ی جدید</option>');
+        if (!opts.length) opts.push('<option value="">(سرمایه‌ای برای فروش وجود ندارد)</option>');
+        sel.innerHTML = opts.join('');
+        if (selectedId !== null && selectedId !== undefined && list.some(a => a.createdAt === selectedId)) sel.value = String(selectedId);
+    }
+
+    function getSelectedTradeUnit() {
+        const v = document.getElementById('financeAssetInput').value;
+        if (v === '__new__') {
+            const t = document.getElementById('financeNewAssetType').value;
+            if (t === 'custom') return document.getElementById('financeNewAssetUnit').value.trim() || 'واحد';
+            return (ASSET_TYPE_INFO[t] || ASSET_TYPE_INFO.gold_used).unitLabel;
+        }
+        const a = assets.find(x => String(x.createdAt) === v);
+        return a ? getAssetUnitLabel(a) : 'واحد';
+    }
+
+    function updateTradeTotal() {
+        const q = parseFloat(document.getElementById('financeTradeQtyInput').value) || 0;
+        const pr = parseAmountInput(document.getElementById('financeTradePriceInput').value) || 0;
+        const el = document.getElementById('financeTradeTotal');
+        el.textContent = (q > 0 && pr > 0) ? `مبلغ کل: ${formatCurrency(Math.round(q * pr))} تومان` : '';
+        document.getElementById('financeTradeQtyLabel').textContent = `مقدار (${getSelectedTradeUnit()})`;
+    }
+
+    // وقتی سرمایه عوض شد: فیلدهای سرمایه‌ی جدید و قیمت پیش‌فرض
+    function onFinanceAssetChange(prefillPrice) {
+        const v = document.getElementById('financeAssetInput').value;
+        const isNew = v === '__new__';
+        document.getElementById('financeNewAssetGroup').style.display = isNew ? '' : 'none';
+        const nt = document.getElementById('financeNewAssetType').value;
+        document.getElementById('financeNewAssetNameGroup').style.display = (isNew && nt === 'custom') ? '' : 'none';
+        document.getElementById('financeNewAssetUnitGroup').style.display = (isNew && nt === 'custom') ? '' : 'none';
+        if (prefillPrice && !isNew) {
+            const a = assets.find(x => String(x.createdAt) === v);
+            const priceEl = document.getElementById('financeTradePriceInput');
+            if (a && a.unitPrice && !priceEl.value) priceEl.value = formatAmountInputValue(a.unitPrice);
+        }
+        updateTradeTotal();
     }
 
     function updateFinanceFormForType() {
@@ -6184,18 +6999,93 @@
         document.getElementById('financeTitleGroup').style.display = isTransfer ? 'none' : '';
         document.getElementById('financeToBankGroup').style.display = isTransfer ? '' : 'none';
         const isSupport = t === 'support';
+        const isTrade = t === 'asset_buy' || t === 'asset_sell';
         document.getElementById('financeLoanGroup').style.display = isSupport ? '' : 'none';
+        document.getElementById('financeTradeGroup').style.display = isTrade ? '' : 'none';
+        document.getElementById('financeAmountGroup').style.display = isTrade ? 'none' : '';
+        if (isTrade) { document.getElementById('financeTitleGroup').style.display = 'none'; }
         document.getElementById('financeTitleLabel').textContent = isSupport ? 'نام فرستنده (مثلاً پدر)' : ((t === 'income') ? 'منبع دریافت' : 'نام هزینه');
-        document.getElementById('financeBankLabel').textContent = isTransfer ? 'از حساب (مبدأ) — خالی بماند یعنی نقد' : (isSupport ? 'به حساب (مقصد) — خالی بماند یعنی نقد' : 'نام بانک (اختیاری)');
+        document.getElementById('financeBankLabel').textContent = isTransfer ? 'از حساب (مبدأ) — خالی بماند یعنی نقد' : (isSupport ? 'به حساب (مقصد) — خالی بماند یعنی نقد' : (t === 'asset_buy' ? 'پرداخت از حساب — خالی بماند یعنی نقد' : (t === 'asset_sell' ? 'واریز به حساب — خالی بماند یعنی نقد' : 'نام بانک (اختیاری)')));
     }
 
     function closeAddFinanceModal() {
         document.getElementById('addFinanceModal').classList.remove('active');
+        document.getElementById('addFinanceModal').style.zIndex = '';
         editingFinanceIndex = null;
+    }
+
+    function submitAssetTrade(typeVal) {
+        const isBuy = typeVal === 'asset_buy';
+        const quantity = Math.round((parseFloat(document.getElementById('financeTradeQtyInput').value) || 0) * 1e6) / 1e6;
+        const unitPrice = parseAmountInput(document.getElementById('financeTradePriceInput').value);
+        const bankName = normalizeBankName(document.getElementById('financeBankNameInput').value).slice(0, 60);
+        const dateStr = document.getElementById('financeDateInput').value.trim();
+        const note = document.getElementById('financeNoteInput').value.trim().slice(0, 200);
+        const selVal = document.getElementById('financeAssetInput').value;
+        const isNewAsset = isBuy && selVal === '__new__';
+
+        if (!selVal) { showMessage('سرمایه‌ای انتخاب نشده است', true); return; }
+        if (!quantity || quantity <= 0) { showMessage('مقدار معتبر وارد کنید', true); return; }
+        if (!unitPrice || unitPrice <= 0) { showMessage('قیمت واحد معتبر وارد کنید', true); return; }
+        let date = null;
+        if (dateStr) {
+            date = jalaliStrToTimestamp(dateStr);
+            if (date === null) { showMessage('تاریخ نامعتبر است (مثال: ۱۴۰۴/۰۱/۱۵)', true); return; }
+        }
+        let newType = 'gold_used', newName = '', newUnit = '';
+        if (isNewAsset) {
+            newType = document.getElementById('financeNewAssetType').value;
+            newName = document.getElementById('financeNewAssetName').value.trim().slice(0, 60);
+            newUnit = document.getElementById('financeNewAssetUnit').value.trim().slice(0, 20);
+            if (newType === 'custom' && !newName) { showMessage('نام سرمایه‌ی جدید را وارد کنید', true); return; }
+        }
+
+        const amount = Math.round(quantity * unitPrice);
+        let assetId = isNewAsset ? null : parseInt(selVal, 10);
+        let refAsset = isNewAsset ? { type: newType, customName: newName, customUnit: newUnit } : assets.find(a => a.createdAt === assetId);
+        if (!refAsset) { showMessage('سرمایه‌ی انتخاب‌شده پیدا نشد', true); return; }
+        const label = getAssetLabel(refAsset);
+        const unit = getAssetUnitLabel(refAsset);
+        const title = `${isBuy ? 'خرید' : 'فروش'} ${toPersianNumber(quantity)} ${unit} ${label}`;
+
+        const oldEntry = (editingFinanceIndex !== null) ? financeEntries[editingFinanceIndex] : null;
+        // سرمایه‌ی جدید فقط بعد از اعتبارسنجی ساخته می‌شود
+        const draft = { type: typeVal, title, amount, bankName, toBankName: '', loanId: null, assetId: isNewAsset ? -1 : assetId, quantity, unitPrice, date, note };
+        const chk = checkTradeChange(oldEntry, draft);
+        if (!chk.ok) { showMessage(`موجودی «${chk.label}» برای این تغییر کافی نیست`, true); return; }
+        if (!isBuy) {
+            const a = assets.find(x => x.createdAt === assetId);
+            const avail = a ? (a.quantity || 0) : 0;
+            const back = (oldEntry && isAssetTrade(oldEntry) && oldEntry.assetId === assetId) ? assetTradeQtyDelta(oldEntry, -1) : 0;
+            if (quantity > avail + back + 1e-6) { showMessage(`موجودی کافی نیست (موجودی: ${toPersianNumber(avail + back)} ${unit})`, true); return; }
+        }
+
+        if (isNewAsset) {
+            const created = Date.now();
+            assets.push({ type: newType, customName: newName, customUnit: newUnit, quantity: 0, unitPrice, note: '', priceUpdatedAt: date || created, createdAt: created });
+            assetId = created;
+            draft.assetId = created;
+        }
+
+        if (oldEntry) {
+            applyFinanceEntryToCash(oldEntry, -1);
+            const updated = { ...oldEntry, ...draft };
+            financeEntries[editingFinanceIndex] = updated;
+            applyFinanceEntryToCash(updated, 1);
+        } else {
+            const newEntry = { ...draft, createdAt: Date.now() };
+            financeEntries.push(newEntry);
+            applyFinanceEntryToCash(newEntry, 1);
+        }
+        saveFinance();
+        saveCash();
+        closeAddFinanceModal();
+        showMessage(isBuy ? 'خرید ثبت شد؛ سرمایه و نقدینگی بروزرسانی شد' : 'فروش ثبت شد؛ سرمایه و نقدینگی بروزرسانی شد');
     }
 
     function submitFinanceEntry() {
         const typeVal = document.getElementById('financeTypeInput').value;
+        if (typeVal === 'asset_buy' || typeVal === 'asset_sell') { submitAssetTrade(typeVal); return; }
         const type = typeVal === 'income' ? 'income' : (typeVal === 'transfer' ? 'transfer' : (typeVal === 'support' ? 'support' : 'expense'));
         const loanSel = document.getElementById('financeLoanInput').value;
         const loanId = (type === 'support' && loanSel) ? parseInt(loanSel, 10) : null;
@@ -6220,6 +7110,10 @@
 
         if (editingFinanceIndex !== null) {
             const oldEntry = financeEntries[editingFinanceIndex];
+            if (isAssetTrade(oldEntry)) {
+                const chk = checkTradeChange(oldEntry, null);
+                if (!chk.ok) { showMessage(`موجودی «${chk.label}» برای این تغییر کافی نیست`, true); return; }
+            }
             applyFinanceEntryToCash(oldEntry, -1);
             const updatedEntry = { ...oldEntry, type, title, amount, bankName, toBankName, loanId, date, note };
             financeEntries[editingFinanceIndex] = updatedEntry;
@@ -6242,7 +7136,11 @@
     function deleteFinanceEntry(index) {
         const entry = financeEntries[index];
         if (!entry) return;
-        if (!confirm(`این تراکنش («${entry.title}») حذف شود؟`)) return;
+        if (isAssetTrade(entry)) {
+            const chk = checkTradeChange(entry, null);
+            if (!chk.ok) { showMessage(`حذف ممکن نیست: موجودی «${chk.label}» منفی می‌شود. ابتدا فروش‌های بعدی را حذف کنید`, true); return; }
+        }
+        if (!confirm(isAssetTrade(entry) ? `این معامله («${entry.title}») حذف شود؟ موجودی سرمایه و نقدینگی هم برگردانده می‌شود.` : `این تراکنش («${entry.title}») حذف شود؟`)) return;
         applyFinanceEntryToCash(entry, -1);
         financeEntries.splice(index, 1);
         saveFinance();
@@ -6284,12 +7182,28 @@
                         </div>
                         <span class="asset-price-updated">بروزرسانی قیمت: ${asset.priceUpdatedAt ? timestampToJalali(asset.priceUpdatedAt) + ' (' + getJalaliElapsedText(asset.priceUpdatedAt) + ')' : 'ثبت نشده'}</span>
                         ${asset.note ? `<div class="asset-note">${escapeHtml(asset.note)}</div>` : ''}
+                        <div class="asset-trade-row">
+                            <button class="asset-trade-btn" data-act="asset_buy" data-id="${asset.createdAt}">＋ خرید</button>
+                            <button class="asset-trade-btn" data-act="asset_sell" data-id="${asset.createdAt}">− فروش</button>
+                        </div>
+                        ${(() => {
+                            const tr = getTradesForAsset(asset);
+                            if (!tr.length) return '';
+                            return '<div class="asset-trades">' + tr.slice(0, 3).map(e => `${e.type === 'asset_buy' ? 'خرید' : 'فروش'} ${toPersianNumber(e.quantity)} ${escapeHtml(getAssetUnitLabel(asset))} × ${formatCurrency(e.unitPrice)} — ${e.date ? timestampToJalali(e.date) : '—'}`).join('<br>') + (tr.length > 3 ? `<br>و ${toPersianNumber(tr.length - 3)} معامله‌ی دیگر…` : '') + '</div>';
+                        })()}
                     </div>
                 </div>
             `;
         });
 
         container.innerHTML = html;
+        container.querySelectorAll('.asset-trade-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeAllSwipes();
+                openAddFinanceModal(undefined, { type: this.dataset.act, assetId: parseInt(this.dataset.id, 10) });
+            });
+        });
         container.querySelectorAll('.asset-item-wrap .swipe-edit-btn').forEach(btn => {
             btn.addEventListener('click', function(e) {
                 e.stopPropagation();
@@ -6900,6 +7814,7 @@
         loadAssets();
         loadCash();
         loadReminders();
+        loadProjects();
         updateBankNamesDatalist();
         renderTimeline();
         updateCount();
@@ -6949,27 +7864,12 @@
             searchQuery = this.value;
             renderTimeline();
         });
-        document.getElementById('sortSelect').addEventListener('change', function() {
-            sortMode = this.value;
-            renderTimeline();
-        });
 
         document.getElementById('searchToggleBtn').addEventListener('click', function() {
             const panel = document.getElementById('searchExpand');
-            const sortPanel = document.getElementById('sortExpand');
             const isOpen = panel.classList.toggle('open');
             this.classList.toggle('active', isOpen);
-            sortPanel.classList.remove('open');
-            document.getElementById('sortToggleBtn').classList.remove('active');
             if (isOpen) document.getElementById('searchInput').focus();
-        });
-        document.getElementById('sortToggleBtn').addEventListener('click', function() {
-            const panel = document.getElementById('sortExpand');
-            const searchPanel = document.getElementById('searchExpand');
-            const isOpen = panel.classList.toggle('open');
-            this.classList.toggle('active', isOpen);
-            searchPanel.classList.remove('open');
-            document.getElementById('searchToggleBtn').classList.remove('active');
         });
 
         document.getElementById('toggleArchiveBtn').addEventListener('click', function() {
@@ -7007,8 +7907,19 @@
             document.getElementById('paymentBankGroup').style.display = this.checked ? '' : 'none';
         });
         document.getElementById('submitPaymentBtn').addEventListener('click', submitPayment);
+        document.getElementById('financeAssetInput').addEventListener('change', function() { onFinanceAssetChange(true); });
+        document.getElementById('financeNewAssetType').addEventListener('change', function() { onFinanceAssetChange(false); });
+        document.getElementById('financeNewAssetUnit').addEventListener('input', updateTradeTotal);
+        document.getElementById('financeTradeQtyInput').addEventListener('input', updateTradeTotal);
+        document.getElementById('financeTradePriceInput').addEventListener('input', updateTradeTotal);
         document.getElementById('debtApplyCashInput').addEventListener('change', updateDebtCashForm);
-        document.getElementById('debtDirectionInput').addEventListener('change', updateDebtCashForm);
+        document.getElementById('debtDirectionInput').addEventListener('change', function() { updateDebtKindForm(false); });
+        document.getElementById('debtKindInput').addEventListener('change', function() { updateDebtKindForm(true); });
+        document.getElementById('debtAssetTypeInput').addEventListener('change', function() {
+            document.getElementById('debtAssetPriceInput').value = '';
+            updateDebtKindForm(true);
+        });
+        document.getElementById('debtAssetUnitInput').addEventListener('input', function() { updateDebtKindForm(false); });
         document.querySelectorAll('.debt-tab').forEach(tab => {
             tab.addEventListener('click', function() {
                 debtFilter = this.dataset.filter;
@@ -7031,6 +7942,11 @@
         document.getElementById('submitFinanceBtn').addEventListener('click', submitFinanceEntry);
         document.getElementById('financeTypeInput').addEventListener('change', function() {
             updateFinanceFormForType();
+            const tt = this.value;
+            if (tt === 'asset_buy' || tt === 'asset_sell') {
+                fillFinanceAssetSelect(tt, null);
+                onFinanceAssetChange(true);
+            }
         });
         document.querySelectorAll('[data-finance-filter]').forEach(tab => {
             tab.addEventListener('click', function() {
@@ -7083,6 +7999,13 @@
         });
 
         document.getElementById('openRemindersBtn').addEventListener('click', openRemindersPage);
+        document.getElementById('openProjectsBtn').addEventListener('click', openProjectsPage);
+        document.getElementById('closeProjectsBtn').addEventListener('click', closeProjectsPage);
+        document.getElementById('projectsModal').addEventListener('click', function(e) { if (e.target === this) closeProjectsPage(); });
+        document.getElementById('projDayModal').addEventListener('click', function(e) { if (e.target === this) { projSelDay = null; renderProjects(); } });
+        document.getElementById('addProjectBtn').addEventListener('click', () => openProjectForm());
+        document.getElementById('closeAddProjectModalBtn').addEventListener('click', closeProjectForm);
+        document.getElementById('submitProjectBtn').addEventListener('click', submitProject);
         document.getElementById('closeRemindersBtn').addEventListener('click', closeRemindersPage);
         document.getElementById('remindersModal').addEventListener('click', function(e) {
             if (e.target === this) closeRemindersPage();
