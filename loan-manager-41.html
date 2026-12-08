@@ -544,43 +544,102 @@
             z-index: 250;
         }
         .fab-add { left: 24px; }
-        .proj-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-        .proj-chip { background: #141412; border: 1px solid #2a2a28; color: #9a9e92; font-family: inherit; font-size: 0.75rem; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
-        .proj-chip.active { border-color: #6a7a5e; color: #c8e0b8; background: #1c2218; }
-        .proj-cal-head { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 8px; }
-        .proj-cal-head .title { color: #e0e4d8; font-size: 0.95rem; font-weight: 600; }
-        .proj-cal-nav { background: #141412; border: 1px solid #2a2a28; color: #b0b4a8; width: 34px; height: 30px; font-size: 1rem; border-radius: 4px; cursor: pointer; font-family: inherit; }
-        .proj-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; direction: rtl; }
-        .proj-cal-wd { text-align: center; font-size: 0.62rem; color: #6a6e62; padding: 4px 0; }
-        .proj-cal-wd.fri { color: #a0524a; }
-        .proj-day { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: #141412; border: 1px solid #22221f; color: #b0b4a8; font-size: 0.85rem; border-radius: 4px; cursor: pointer; font-family: inherit; padding: 0; }
-        .proj-day.empty { background: transparent; border-color: transparent; cursor: default; }
-        .proj-day.fri { color: #c0645a; }
-        .proj-day.today { border-color: #d4860a; }
-        .proj-day.on { background: #2c3a24; border-color: #6a7a5e; color: #d8f0c8; font-weight: 700; }
-        .proj-lock { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:10px 0 0; padding:8px 10px; border:1px dashed #3a3a38; font-size:0.72rem; color:#9a9e92; }
-        .proj-lock .proj-btn { white-space: nowrap; flex-shrink: 0; }
-        .proj-lock.open { border-color:#d4860a; color:#e8b060; background:#241c0e; }
-        .proj-days-locked .proj-day:not(.empty) { cursor: default; }
-        .proj-undo { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; padding:8px 10px; background:#1c2218; border:1px solid #6a7a5e; color:#c8e0b8; font-size:0.72rem; }
-        .proj-day { position: relative; }
-        .proj-day.hasnote::after { content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: #d4860a; }
+        /* ===== حضور در پروژه ===== */
+        #projectsBody { display: flex; flex-direction: column; gap: 12px; }
+        .proj-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex-shrink: 0; }
+        .proj-chips::-webkit-scrollbar { display: none; }
+        .proj-chip { display: flex; align-items: center; gap: 8px; flex-shrink: 0; background: #141412; border: 1px solid #2a2a28; color: #9a9e92; font-family: inherit; font-size: 0.78rem; padding: 7px 8px 7px 14px; border-radius: 999px; cursor: pointer; transition: 0.15s; }
+        .proj-chip b { min-width: 22px; padding: 1px 6px; border-radius: 999px; background: #232320; font-size: 0.68rem; font-weight: 600; text-align: center; }
+        .proj-chip.active { border-color: #7f9a6c; color: #e4f4d8; background: #1e2819; }
+        .proj-chip.active b { background: #9fd08a; color: #12180e; }
+
+        .proj-card { background: #121210; border: 1px solid #272724; border-radius: 12px; padding: 14px; }
+        .proj-hero { background: linear-gradient(160deg, #1b2416 0%, #121210 65%); border-color: #34422b; }
+        .proj-hero-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+        .proj-label { display: block; font-size: 0.66rem; color: #7d8274; margin-bottom: 4px; }
+        .proj-big { font-size: 2.6rem; line-height: 1; font-weight: 700; color: #c8eab4; text-shadow: 0 0 18px rgba(159, 208, 138, 0.35); }
+        .proj-big small { font-size: 0.8rem; font-weight: 400; color: #8fa682; margin-right: 6px; text-shadow: none; }
+        .proj-side { text-align: left; font-size: 0.95rem; color: #e0e4d8; font-weight: 600; }
+        .proj-note { margin-top: 10px; padding-right: 10px; border-right: 2px solid #4a5a3e; font-size: 0.72rem; color: #a8ac9e; line-height: 1.8; }
+        .proj-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; padding-top: 12px; border-top: 1px solid #2a3224; }
+        .proj-stats > div { padding: 0 8px; text-align: center; font-size: 0.74rem; color: #d4d8cc; }
+        .proj-stats > div + div { border-right: 1px solid #2a3224; }
+
+        .proj-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+        .proj-cal-head .title { color: #eef2e6; font-size: 1rem; font-weight: 600; text-align: center; }
+        .proj-cal-head .title small { display: block; font-size: 0.66rem; font-weight: 400; color: #9fd08a; margin-top: 2px; }
+        .proj-cal-nav { display: flex; align-items: center; justify-content: center; background: #1a1a17; border: 1px solid #2e2e2a; color: #c4c8bc; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; transition: 0.15s; }
+        .proj-cal-nav:hover { border-color: #7f9a6c; color: #e4f4d8; }
+        .proj-cal-nav svg, .proj-lock svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+        .proj-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; direction: rtl; }
+        .proj-cal-wd { text-align: center; font-size: 0.66rem; color: #6a6e62; padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid #22221f; }
+        .proj-cal-wd.fri { color: #b0605a; }
+        .proj-day { position: relative; aspect-ratio: 1 / 1; max-height: 58px; width: 100%; display: flex; align-items: center; justify-content: center; background: #181815; border: 1px solid transparent; color: #b8bcb0; font-size: 0.85rem; border-radius: 9px; cursor: pointer; font-family: inherit; padding: 0; transition: background 0.12s, border-color 0.12s; }
+        .proj-day:not(.empty):hover { border-color: #4a5a3e; }
+        .proj-day.empty { background: transparent; cursor: default; }
+        .proj-day.fri { color: #cc7068; background: #191312; }
+        .proj-day.today { border: 2px solid #e09a24; }
+        .proj-day.on { background: #9fd08a; color: #10180b; font-weight: 700; box-shadow: 0 0 10px rgba(159, 208, 138, 0.22); }
+        .proj-day.hasnote::after { content: ''; position: absolute; top: 4px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: #e09a24; }
+        .proj-day.on.hasnote::after { background: #7a4a00; }
         .proj-day.sel { outline: 2px solid #8ab4d8; outline-offset: 1px; }
-        .proj-daybox { margin-top: 10px; padding: 10px; border: 1px solid #3a4a5a; background: #12181e; }
-        .proj-daybox textarea { width: 100%; min-height: 70px; background: #0c0c0b; border: 1px solid #2a2a28; color: #e0e4d8; font-family: inherit; font-size: 0.8rem; padding: 8px; border-radius: 4px; resize: vertical; box-sizing: border-box; direction: rtl; }
-        .proj-notes-list div { padding: 6px 0; border-bottom: 1px dashed #22221f; cursor: pointer; }
-        .proj-notes-list small { color: #8ab4d8; display: block; }
-        .proj-wage-row { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding:8px 0; border-bottom:1px dashed #22221f; font-size:0.74rem; color:#b0b4a8; }
-        .proj-wage-row .amt { color:#9fd08a; font-weight:600; white-space:nowrap; }
-        .proj-wage-row small { display:block; color:#6a6e62; margin-top:2px; }
-        .proj-wage-badge { color:#8ab4d8; }
-        .proj-range { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        .proj-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 12px; font-size: 0.62rem; color: #7d8274; }
+        .proj-legend span { display: flex; align-items: center; gap: 5px; }
+        .proj-legend i { width: 10px; height: 10px; border-radius: 3px; }
+        .proj-legend .k-on { background: #9fd08a; }
+        .proj-legend .k-today { border: 2px solid #e09a24; }
+        .proj-legend .k-note { width: 6px; height: 6px; border-radius: 50%; background: #e09a24; }
+
+        .proj-lock { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 10px; border: 1px solid #2a2a28; border-radius: 9px; background: #0f0f0d; font-size: 0.68rem; line-height: 1.7; color: #8d9184; }
+        .proj-lock span { flex: 1; }
+        .proj-lock .proj-btn { white-space: nowrap; flex-shrink: 0; }
+        .proj-lock.open { border-color: #8a5c0e; color: #e8b868; background: #1f180c; }
+        .proj-undo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 9px; background: #1c2218; border: 1px solid #6a7a5e; color: #c8e0b8; font-size: 0.72rem; }
+
+        .proj-section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .proj-section-head h3 { font-size: 0.84rem; font-weight: 600; color: #e0e4d8; }
+        .proj-total { font-size: 1.15rem; font-weight: 700; color: #9fd08a; margin-bottom: 8px; }
+        .proj-total small, .proj-wage-row .amt small { display: inline; font-size: 0.66rem; font-weight: 400; color: #7d8274; }
+        .proj-hint { font-size: 0.62rem; color: #6a6e62; margin-bottom: 6px; }
+        .proj-empty { text-align: center; color: #6a6e62; font-size: 0.72rem; padding: 12px 0 4px; }
+        .proj-book { display: flex; align-items: center; gap: 12px; width: 100%; text-align: right; font-family: inherit; cursor: pointer; color: inherit; transition: 0.15s; }
+        .proj-book:hover { border-color: #4a5a3e; }
+        .proj-book .ico { font-size: 1.3rem; }
+        .proj-book .txt { flex: 1; min-width: 0; }
+        .proj-book b { display: block; font-size: 0.84rem; font-weight: 600; color: #e0e4d8; }
+        .proj-book small { display: block; margin-top: 3px; font-size: 0.66rem; color: #7d8274; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .proj-book .go { font-size: 1.2rem; color: #7d8274; }
+        .proj-search { width: 100%; background: #0c0c0b; border: 1px solid #2a2a28; color: #e0e4d8; font-family: inherit; font-size: 0.8rem; padding: 10px; border-radius: 9px; margin-bottom: 6px; direction: rtl; }
+        .proj-search:focus { outline: none; border-color: #7f9a6c; }
+        .proj-tl-month { font-size: 0.72rem; color: #9fd08a; margin: 12px 0 4px; }
+        .proj-tl { border-right: 2px solid #2a2a28; margin-right: 5px; }
+        .proj-tl-item { position: relative; display: block; width: 100%; text-align: right; font-family: inherit; background: none; border: none; color: #c4c8bc; padding: 8px 18px 8px 0; cursor: pointer; font-size: 0.76rem; line-height: 1.8; }
+        .proj-tl-item::before { content: ''; position: absolute; right: -6px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: #121210; border: 2px solid #6a6e62; }
+        .proj-tl-item.on::before { background: #9fd08a; border-color: #9fd08a; }
+        .proj-tl-item .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 0.66rem; color: #8ab4d8; }
+        .proj-tl-item .meta i { font-style: normal; color: #7d8274; }
+        .proj-tl-item .txt { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .proj-wage-row { font-size: 0.74rem; color: #b0b4a8; min-width: 0; overflow-wrap: anywhere; }
+        .proj-wage-row .amt { display: block; color: #9fd08a; font-weight: 600; font-size: 0.88rem; }
+        .proj-wage-row > small { display: block; color: #7d8274; margin-top: 3px; }
+        .proj-wage-badge { color: #8ab4d8; }
+        .proj-month { display: grid; grid-template-columns: 96px 1fr 48px; align-items: center; gap: 10px; padding: 5px 0; font-size: 0.72rem; color: #b0b4a8; }
+        .proj-month .bar { height: 8px; border-radius: 99px; background: #1e1e1b; overflow: hidden; }
+        .proj-month .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(270deg, #6a8a58, #9fd08a); }
+        .proj-month b { text-align: left; font-weight: 600; color: #e0e4d8; }
+
+        .proj-daybox textarea { width: 100%; min-height: 90px; background: #0c0c0b; border: 1px solid #2a2a28; color: #e0e4d8; font-family: inherit; font-size: 0.8rem; padding: 10px; border-radius: 9px; resize: vertical; direction: rtl; }
+        .proj-daybox textarea:focus { outline: none; border-color: #7f9a6c; }
+        .proj-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 0.78rem; }
+        .proj-pill { flex-shrink: 0; padding: 3px 12px; border-radius: 99px; font-size: 0.68rem; background: #20201d; color: #9a9e92; }
+        .proj-pill.on { background: #9fd08a; color: #10180b; font-weight: 700; }
         .proj-range-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-        .proj-btn { background: transparent; border: 1px solid #3a3a38; color: #b0b4a8; font-family: inherit; font-size: 0.72rem; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
-        .proj-btn:hover { border-color: #6a7a5e; color: #c8e0b8; }
+        .proj-btn { background: transparent; border: 1px solid #3a3a38; color: #c4c8bc; font-family: inherit; font-size: 0.72rem; padding: 7px 14px; border-radius: 8px; cursor: pointer; transition: 0.15s; }
+        .proj-btn:hover { border-color: #7f9a6c; color: #e4f4d8; }
+        .proj-btn.primary { background: #9fd08a; border-color: #9fd08a; color: #10180b; font-weight: 700; }
+        .proj-btn.primary:hover { background: #b4e0a0; color: #10180b; }
         .proj-btn.danger:hover { border-color: #a0524a; color: #e08a80; }
-        .proj-months { margin-top: 14px; font-size: 0.75rem; color: #b0b4a8; line-height: 2; }
-        .proj-months div { display: flex; justify-content: space-between; border-bottom: 1px dashed #22221f; }
+        .proj-btn.wide { width: 100%; padding: 10px; margin-bottom: 10px; }
         .fab-print { position: fixed; bottom: 24px; left: 86px; width: 52px; height: 52px; background: #181816; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid #3a3a38; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8); cursor: pointer; transition: 0.15s; z-index: 250; }
         .fab-print:hover { border-color: #6a7a5e; background: #1e1e1c; }
         .fab-print svg { width: 26px; height: 26px; stroke: #c4c8bc; stroke-width: 1.8; fill: none; }
@@ -2263,6 +2322,17 @@
             <input type="checkbox" id="projWageLink" checked style="width:auto;margin:0;"> به‌عنوان درآمد در «درآمد و هزینه» و حساب نقدینگی هم ثبت شود
         </label>
         <button class="submit-btn" id="submitProjWageBtn">ذخیره</button>
+    </div>
+</div>
+
+<div class="loan-modal" id="projNotesModal">
+    <div class="loan-modal-content">
+        <div class="loan-modal-header">
+            <h3>دفترچه‌ی یادداشت</h3>
+            <button class="close-modal-btn" id="closeProjNotesBtn">×</button>
+        </div>
+        <input type="search" class="proj-search" id="projNotesSearch" placeholder="جست‌وجو در یادداشت‌ها...">
+        <div id="projNotesList"></div>
     </div>
 </div>
 
@@ -4089,6 +4159,8 @@
     let editingWageId = null;
     const PROJ_WEEKDAYS = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
 
+    let projDraft = null;
+
     function normalizeProject(p) {
         if (!p || typeof p !== 'object') return null;
         p.name = (typeof p.name === 'string' && p.name.trim()) ? p.name.trim().slice(0, 60) : 'بدون نام';
@@ -4188,6 +4260,8 @@
     function closeProjectsPage() {
         projEditMode = false; projUndo = null; projSelDay = null;
         document.getElementById('projDayModal').classList.remove('active');
+        projDraft = null;
+        closeProjectNotes();
         closeWageForm();
         document.getElementById('projectsModal').classList.remove('active');
     }
@@ -4205,21 +4279,27 @@
         const todayKey = projDayKey(today[0], today[1], today[2]);
 
         const chips = '<div class="proj-chips">' + projects.map(p =>
-            `<button class="proj-chip ${p.createdAt === activeProjectId ? 'active' : ''}" data-pid="${p.createdAt}">${escapeHtml(p.name)} (${toPersianNumber(p.days.length)})</button>`
+            `<button class="proj-chip ${p.createdAt === activeProjectId ? 'active' : ''}" data-pid="${p.createdAt}">${escapeHtml(p.name)}<b>${toPersianNumber(p.days.length)}</b></button>`
         ).join('') + '</div>';
 
         const total = proj.days.length;
         const first = total ? projKeyToText(proj.days[0]) : '—';
         const last = total ? projKeyToText(proj.days[total - 1]) : '—';
+        const monthCount = projMonthCount(proj, projCalY, projCalM);
+        const wageTotal = proj.wages.reduce((a, w) => a + w.amount, 0);
         const summary = `
-            <div class="detail-info" style="margin-bottom:6px;">
-                <div class="detail-info-item"><span class="label">مجموع روزهای حضور</span><span class="value green">${toPersianNumber(total)} روز</span></div>
-                <div class="detail-info-item"><span class="label">${JALALI_MONTH_NAMES[projCalM - 1]} ${toPersianNumber(projCalY)}</span><span class="value">${toPersianNumber(projMonthCount(proj, projCalY, projCalM))} روز</span></div>
-                <div class="detail-info-item"><span class="label">اولین حضور</span><span class="value" style="font-size:0.75rem;">${first}</span></div>
-                <div class="detail-info-item"><span class="label">آخرین حضور</span><span class="value" style="font-size:0.75rem;">${last}</span></div>
-                <div class="detail-info-item" style="grid-column:1 / -1;"><span class="label">جمع دستمزد دریافتی</span><span class="value green">${formatCurrency(proj.wages.reduce((a, w) => a + w.amount, 0))} تومان</span></div>
-            </div>
-            ${proj.note ? `<div style="margin:8px 0;padding:6px 10px;border:1px dashed #2a2a28;font-size:0.72rem;color:#b0b4a8;">${escapeHtml(proj.note)}</div>` : ''}`;
+            <div class="proj-card proj-hero">
+                <div class="proj-hero-top">
+                    <div><span class="proj-label">مجموع روزهای حضور</span><div class="proj-big">${toPersianNumber(total)}<small>روز</small></div></div>
+                    <div class="proj-side"><span class="proj-label">دستمزد دریافتی</span>${formatCurrency(wageTotal)} تومان</div>
+                </div>
+                ${proj.note ? `<div class="proj-note">${escapeHtml(proj.note)}</div>` : ''}
+                <div class="proj-stats">
+                    <div><span class="proj-label">این ماه</span>${toPersianNumber(projMonthCount(proj, today[0], today[1]))} روز</div>
+                    <div><span class="proj-label">اولین حضور</span>${first}</div>
+                    <div><span class="proj-label">آخرین حضور</span>${last}</div>
+                </div>
+            </div>`;
 
         const daysInMonth = getJalaliMonthDays(projCalY, projCalM);
         const offset = projFirstWeekday(projCalY, projCalM);
@@ -4231,40 +4311,48 @@
             const cls = ['proj-day', on ? 'on' : '', proj.notes[key] ? 'hasnote' : '', key === projSelDay ? 'sel' : '', key === todayKey ? 'today' : '', projIsFriday(projCalY, projCalM, d) ? 'fri' : ''].filter(Boolean).join(' ');
             cells += `<button class="${cls}" data-day="${key}">${toPersianNumber(d)}</button>`;
         }
+        const iconLock = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        const iconUnlock = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+        const isThisMonth = projCalY === today[0] && projCalM === today[1];
         const calendar = `
-            <div class="proj-cal-head">
-                <button class="proj-cal-nav" id="projNextBtn" title="ماه بعد">‹</button>
-                <span class="title">${JALALI_MONTH_NAMES[projCalM - 1]} ${toPersianNumber(projCalY)}</span>
-                <button class="proj-cal-nav" id="projPrevBtn" title="ماه قبل">›</button>
-            </div>
-            <div class="proj-cal-grid ${projEditMode ? '' : 'proj-days-locked'}">${cells}</div>
-            <div class="proj-lock ${projEditMode ? 'open' : ''}">
-                <span>${projEditMode ? '🔓 ویرایش فعال است؛ روی هر روز بزنید تا حضور یا یادداشتش را تغییر دهید.' : '🔒 قفل است؛ روی هر روز بزنید تا یادداشتش را ببینید یا بنویسید. برای ثبت یا حذف حضور، قفل را باز کنید.'}</span>
-                <button class="proj-btn" id="projLockBtn">${projEditMode ? 'قفل کردن' : 'باز کردن قفل ویرایش'}</button>
-            </div>
-            ${projUndo ? `<div class="proj-undo"><span>${projUndo.text}</span><button class="proj-btn" id="projUndoBtn">بازگردانی</button></div>` : ''}`;
-
-        const tools = !projEditMode ? '' : `
-            <div class="proj-range-actions">
-                <button class="proj-btn" id="projTodayBtn">ثبت امروز</button>
-                <button class="proj-btn" id="projThisMonthBtn">برو به این ماه</button>
+            <div class="proj-card">
+                <div class="proj-cal-head">
+                    <button class="proj-cal-nav" id="projPrevBtn" title="ماه قبل" aria-label="ماه قبل"><svg viewBox="0 0 24 24"><polyline points="9 5 16 12 9 19"/></svg></button>
+                    <div class="title">${JALALI_MONTH_NAMES[projCalM - 1]} ${toPersianNumber(projCalY)}<small>${toPersianNumber(monthCount)} روز حضور</small></div>
+                    <button class="proj-cal-nav" id="projNextBtn" title="ماه بعد" aria-label="ماه بعد"><svg viewBox="0 0 24 24"><polyline points="15 5 8 12 15 19"/></svg></button>
+                </div>
+                <div class="proj-cal-grid">${cells}</div>
+                <div class="proj-legend"><span><i class="k-on"></i>حاضر</span><span><i class="k-today"></i>امروز</span><span><i class="k-note"></i>یادداشت‌دار</span></div>
+                ${isThisMonth ? '' : '<div class="proj-range-actions" style="justify-content:center;"><button class="proj-btn" id="projThisMonthBtn">برو به این ماه</button></div>'}
+                <div class="proj-lock ${projEditMode ? 'open' : ''}">
+                    ${projEditMode ? iconUnlock : iconLock}
+                    <span>${projEditMode ? 'ویرایش فعال است؛ روی هر روز بزنید تا حضور یا یادداشتش را تغییر دهید.' : 'قفل است؛ برای ثبت یا حذف حضور، قفل را باز کنید.'}</span>
+                    <button class="proj-btn" id="projLockBtn">${projEditMode ? 'قفل کردن' : 'باز کردن قفل'}</button>
+                </div>
+                ${projEditMode ? '<div class="proj-range-actions"><button class="proj-btn primary wide" id="projTodayBtn" style="margin:0;">ثبت حضور امروز</button></div>' : ''}
+                ${projUndo ? `<div class="proj-undo"><span>${projUndo.text}</span><button class="proj-btn" id="projUndoBtn">بازگردانی</button></div>` : ''}
             </div>`;
 
         const byMonth = {};
         proj.days.forEach(k => { const m = k.slice(0, 7); byMonth[m] = (byMonth[m] || 0) + 1; });
         const monthKeys = Object.keys(byMonth).sort().reverse();
         const months = monthKeys.length
-            ? '<div class="proj-months"><span class="installment-label">▸ جمع ماه‌به‌ماه</span>' + monthKeys.map(k => {
+            ? '<div class="proj-card"><div class="proj-section-head"><h3>جمع ماه‌به‌ماه</h3></div>' + monthKeys.map(k => {
                 const [y, m] = k.split('-').map(Number);
-                return `<div><span>${JALALI_MONTH_NAMES[m - 1]} ${toPersianNumber(y)}</span><span>${toPersianNumber(byMonth[k])} روز</span></div>`;
+                const pct = Math.min(100, Math.round(byMonth[k] / getJalaliMonthDays(y, m) * 100));
+                return `<div class="proj-month"><span>${JALALI_MONTH_NAMES[m - 1]} ${toPersianNumber(y)}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${toPersianNumber(byMonth[k])} روز</b></div>`;
             }).join('') + '</div>'
             : '';
 
         const noteKeys = Object.keys(proj.notes).sort().reverse();
-        const notesList = noteKeys.length
-            ? '<div class="proj-months proj-notes-list"><span class="installment-label">▸ یادداشت‌های روزها</span>' + noteKeys.map(k =>
-                `<div data-nk="${k}"><small>${projKeyToText(k)}</small>${escapeHtml(proj.notes[k])}</div>`).join('') + '</div>'
-            : '';
+        const lastKey = noteKeys[0];
+        const notesList = `
+            <button class="proj-card proj-book" id="projNotesBtn">
+                <span class="ico">📓</span>
+                <span class="txt"><b>دفترچه‌ی یادداشت · ${toPersianNumber(noteKeys.length)} مورد</b>
+                <small>${lastKey ? `آخرین: ${projKeyToText(lastKey)} — ${escapeHtml(proj.notes[lastKey])}` : 'هنوز یادداشتی ثبت نشده؛ روی یک روز تقویم بزنید.'}</small></span>
+                <span class="go">‹</span>
+            </button>`;
 
         const wagesSorted = proj.wages.slice().sort((a, b) => (b.date || 0) - (a.date || 0));
         const wageRows = wagesSorted.length ? wagesSorted.map(w => {
@@ -4275,25 +4363,26 @@
                     <button class="swipe-delete-btn" data-wdel="${w.id}">${ICON_TRASH}<span>حذف</span></button>
                 </div>
                 <div class="asset-item proj-wage-item">
-                    <div class="proj-wage-row" style="border:none;padding:0;"><div><span class="amt">${formatCurrency(w.amount)} تومان</span><small>${timestampToJalali(w.date)} — ${w.bankName ? escapeHtml(w.bankName) : 'نقد'}${linked ? ' <span class="proj-wage-badge">• در نقدینگی ثبت شده</span>' : ''}</small>${w.note ? `<small>${escapeHtml(w.note)}</small>` : ''}</div></div>
+                    <div class="proj-wage-row"><span class="amt">${formatCurrency(w.amount)} <small>تومان</small></span><small>${timestampToJalali(w.date)} — ${w.bankName ? escapeHtml(w.bankName) : 'نقد'}${linked ? ' <span class="proj-wage-badge">• در نقدینگی ثبت شده</span>' : ''}</small>${w.note ? `<small>${escapeHtml(w.note)}</small>` : ''}</div>
                 </div>
             </div>`;
-        }).join('') : '<div style="color:#6a6e62;font-size:0.72rem;padding:6px 0;">هنوز دستمزدی ثبت نشده</div>';
-        const wageHint = wagesSorted.length ? '<div style="font-size:0.6rem;color:#6a6e62;margin:2px 0 6px;">برای ویرایش یا حذف، آیتم را به چپ بکشید.</div>' : '';
+        }).join('') : '<div class="proj-empty">هنوز دستمزدی ثبت نشده</div>';
+        const wageHint = wagesSorted.length ? '<div class="proj-hint">برای ویرایش یا حذف، آیتم را به چپ بکشید.</div>' : '';
         const wagesHtml = `
-            <div style="margin-top:14px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;"><span class="installment-label">▸ دستمزدهای دریافتی</span><button class="proj-btn" id="projAddWageBtn">+ ثبت دستمزد</button></div>
+            <div class="proj-card">
+                <div class="proj-section-head"><h3>دستمزدهای دریافتی</h3><button class="proj-btn" id="projAddWageBtn">+ ثبت دستمزد</button></div>
+                ${wagesSorted.length ? `<div class="proj-total">${formatCurrency(wageTotal)} <small>تومان در ${toPersianNumber(wagesSorted.length)} دریافت</small></div>` : ''}
                 ${wageHint}
-                <div style="margin-top:6px;">${wageRows}</div>
+                <div>${wageRows}</div>
             </div>`;
 
         const actions = `
-            <div class="action-buttons" style="margin-top:16px;">
+            <div class="action-buttons">
                 <button class="action-btn edit-btn" id="editProjectBtn">${ICON_EDIT} ویرایش پروژه</button>
                 <button class="action-btn delete-btn" id="deleteProjectBtn">${ICON_TRASH} حذف پروژه</button>
             </div>`;
 
-        body.innerHTML = chips + summary + calendar + tools + notesList + wagesHtml + months + actions;
+        body.innerHTML = chips + summary + calendar + notesList + wagesHtml + months + actions;
 
         body.querySelectorAll('.proj-chip').forEach(b => b.addEventListener('click', function() {
             activeProjectId = parseInt(this.dataset.pid, 10);
@@ -4307,27 +4396,67 @@
         document.getElementById('projLockBtn').addEventListener('click', function() {
             projEditMode = !projEditMode; projUndo = null; projSelDay = null; renderProjects();
         });
-        body.querySelectorAll('[data-nk]').forEach(el => el.addEventListener('click', function() {
-            const [y, m] = this.dataset.nk.split('-').map(Number);
-            projCalY = y; projCalM = m; projSelDay = this.dataset.nk; renderProjects();
-        }));
+        document.getElementById('projNotesBtn').addEventListener('click', openProjectNotes);
         const undoBtn = document.getElementById('projUndoBtn');
         if (undoBtn) undoBtn.addEventListener('click', undoProjectChange);
         document.getElementById('projPrevBtn').addEventListener('click', () => shiftProjectMonth(-1));
         document.getElementById('projNextBtn').addEventListener('click', () => shiftProjectMonth(1));
-        if (projEditMode) {
-            document.getElementById('projTodayBtn').addEventListener('click', addProjectToday);
-            document.getElementById('projThisMonthBtn').addEventListener('click', function() {
-                const t = projTodayJalali(); projCalY = t[0]; projCalM = t[1]; renderProjects();
-            });
-        }
+        if (projEditMode) document.getElementById('projTodayBtn').addEventListener('click', addProjectToday);
+        const thisMonthBtn = document.getElementById('projThisMonthBtn');
+        if (thisMonthBtn) thisMonthBtn.addEventListener('click', function() {
+            const t = projTodayJalali(); projCalY = t[0]; projCalM = t[1]; renderProjects();
+        });
         document.getElementById('editProjectBtn').addEventListener('click', () => openProjectForm(proj.createdAt));
         document.getElementById('deleteProjectBtn').addEventListener('click', deleteActiveProject);
         document.getElementById('projAddWageBtn').addEventListener('click', () => openWageForm());
         attachSwipeHandlers(body, '.proj-wage-item');
         body.querySelectorAll('[data-wedit]').forEach(b => b.addEventListener('click', function() { openWageForm(parseInt(this.dataset.wedit, 10)); }));
         body.querySelectorAll('[data-wdel]').forEach(b => b.addEventListener('click', function() { deleteWage(parseInt(this.dataset.wdel, 10)); }));
+        renderProjectNotes();
         renderProjectDayModal();
+    }
+
+    function projSearchText(str) {
+        return String(str).replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, ' ').toLowerCase();
+    }
+    function openProjectNotes() {
+        document.getElementById('projNotesSearch').value = '';
+        const m = document.getElementById('projNotesModal');
+        m.style.zIndex = '690';
+        m.classList.add('active');
+        renderProjectNotes();
+    }
+    function closeProjectNotes() {
+        const m = document.getElementById('projNotesModal');
+        m.classList.remove('active'); m.style.zIndex = '';
+    }
+    function renderProjectNotes() {
+        const proj = getActiveProject();
+        if (!proj || !document.getElementById('projNotesModal').classList.contains('active')) return;
+        const list = document.getElementById('projNotesList');
+        const q = projSearchText(document.getElementById('projNotesSearch').value.trim());
+        const all = Object.keys(proj.notes).sort().reverse();
+        const keys = all.filter(k => !q || projSearchText(projKeyToText(k) + ' ' + proj.notes[k]).includes(q));
+        let html = '', month = '';
+        keys.forEach(k => {
+            if (k.slice(0, 7) !== month) {
+                if (month) html += '</div>';
+                month = k.slice(0, 7);
+                const [y, m] = month.split('-').map(Number);
+                html += `<div class="proj-tl-month">${JALALI_MONTH_NAMES[m - 1]} ${toPersianNumber(y)}</div><div class="proj-tl">`;
+            }
+            const on = proj.days.includes(k);
+            html += `<button class="proj-tl-item ${on ? 'on' : ''}" data-nk="${k}">
+                <span class="meta">${projKeyToText(k)}<i>${on ? 'حاضر' : 'بدون حضور'}</i></span>
+                <span class="txt">${escapeHtml(proj.notes[k])}</span>
+            </button>`;
+        });
+        if (month) html += '</div>';
+        list.innerHTML = html || `<div class="proj-empty">${all.length ? 'چیزی پیدا نشد' : 'هنوز یادداشتی ثبت نشده'}</div>`;
+        list.querySelectorAll('[data-nk]').forEach(el => el.addEventListener('click', function() {
+            const [y, m] = this.dataset.nk.split('-').map(Number);
+            projCalY = y; projCalM = m; projSelDay = this.dataset.nk; renderProjects();
+        }));
     }
 
     function openWageForm(id) {
@@ -4407,17 +4536,21 @@
         const m = document.getElementById('projDayModal');
         const c = document.getElementById('projDayContent');
         const proj = getActiveProject();
-        if (!proj || !projSelDay) { m.classList.remove('active'); m.style.zIndex = ''; return; }
+        if (!proj || !projSelDay) { projDraft = null; m.classList.remove('active'); m.style.zIndex = ''; return; }
+        // پیش‌نویس ذخیره‌نشده با ثبت/حذف حضور از بین نرود
+        if (!projDraft || projDraft.key !== projSelDay || projDraft.pid !== proj.createdAt) {
+            projDraft = { pid: proj.createdAt, key: projSelDay, text: proj.notes[projSelDay] || '' };
+        }
         const present = proj.days.includes(projSelDay);
         c.innerHTML = `
             <div class="loan-modal-header">
                 <h3>${projKeyToText(projSelDay)}</h3>
                 <button class="close-modal-btn" id="projDayCloseX">×</button>
             </div>
-            <div style="font-size:0.78rem;margin-bottom:10px;">${escapeHtml(proj.name)} — ${present ? '<span style="color:#9fd08a;">حاضر</span>' : '<span style="color:#9a9e92;">حضور ثبت نشده</span>'}</div>
-            ${projEditMode ? `<button class="proj-btn" id="projDayToggleBtn" style="margin-bottom:10px;">${present ? 'حذف حضور این روز' : 'ثبت حضور این روز'}</button>` : '<div style="font-size:0.65rem;color:#6a6e62;margin-bottom:10px;">برای ثبت یا حذف حضور، قفل ویرایش را باز کنید.</div>'}
-            <div class="proj-daybox" style="margin-top:0;">
-                <textarea id="projNoteText" maxlength="500" placeholder="یادداشت این روز (اختیاری)...">${escapeHtml(proj.notes[projSelDay] || '')}</textarea>
+            <div class="proj-status"><span>${escapeHtml(proj.name)}</span><span class="proj-pill ${present ? 'on' : ''}">${present ? 'حاضر' : 'حضور ثبت نشده'}</span></div>
+            ${projEditMode ? `<button class="proj-btn wide ${present ? 'danger' : 'primary'}" id="projDayToggleBtn">${present ? 'حذف حضور این روز' : 'ثبت حضور این روز'}</button>` : '<div class="proj-hint" style="margin-bottom:10px;">برای ثبت یا حذف حضور، قفل ویرایش را باز کنید.</div>'}
+            <div class="proj-daybox">
+                <textarea id="projNoteText" maxlength="500" placeholder="یادداشت این روز (اختیاری)...">${escapeHtml(projDraft.text)}</textarea>
                 <div class="proj-range-actions">
                     <button class="proj-btn" id="projNoteSaveBtn">ذخیره‌ی یادداشت</button>
                     ${proj.notes[projSelDay] ? '<button class="proj-btn danger" id="projNoteDelBtn">حذف یادداشت</button>' : ''}
@@ -4431,7 +4564,8 @@
         document.getElementById('projNoteCloseBtn').addEventListener('click', closeIt);
         document.getElementById('projNoteSaveBtn').addEventListener('click', saveProjectDayNote);
         const nd = document.getElementById('projNoteDelBtn');
-        if (nd) nd.addEventListener('click', () => { document.getElementById('projNoteText').value = ''; saveProjectDayNote(); });
+        if (nd) nd.addEventListener('click', clearProjectDayNote);
+        document.getElementById('projNoteText').addEventListener('input', function() { projDraft.text = this.value; });
         const tg = document.getElementById('projDayToggleBtn');
         if (tg) tg.addEventListener('click', toggleProjectDay);
     }
@@ -4467,6 +4601,10 @@
         projSelDay = null;
         saveProjects();
         showMessage(txt ? 'یادداشت ذخیره شد' : 'یادداشت حذف شد');
+    }
+    function clearProjectDayNote() {
+        document.getElementById('projNoteText').value = '';
+        saveProjectDayNote();
     }
     function undoProjectChange() {
         if (!projUndo) return;
@@ -8137,6 +8275,9 @@
         document.getElementById('openProjectsBtn').addEventListener('click', openProjectsPage);
         document.getElementById('closeProjectsBtn').addEventListener('click', closeProjectsPage);
         document.getElementById('projectsModal').addEventListener('click', function(e) { if (e.target === this) closeProjectsPage(); });
+        document.getElementById('closeProjNotesBtn').addEventListener('click', closeProjectNotes);
+        document.getElementById('projNotesModal').addEventListener('click', function(e) { if (e.target === this) closeProjectNotes(); });
+        document.getElementById('projNotesSearch').addEventListener('input', renderProjectNotes);
         document.getElementById('projDayModal').addEventListener('click', function(e) { if (e.target === this) { projSelDay = null; renderProjects(); } });
         attachLiveAmountFormatting(document.getElementById('projWageAmount'));
         document.getElementById('closeProjWageBtn').addEventListener('click', closeWageForm);
